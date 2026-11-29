@@ -1,0 +1,378 @@
+CRITICAL - 2026-11-27 13:45:10 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:16 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:22 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:29 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:34 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:40 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:46 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:53 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:45:58 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:04 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:10 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:16 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:22 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:28 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:34 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:40 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:46 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:53 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:46:58 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:04 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:10 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:16 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:22 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:28 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:34 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:40 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
+CRITICAL - 2026-11-27 13:47:46 --> ParseError: syntax error, unexpected token "\"
+[Method: GET, Route: api/machines]
+in APPPATH\Controllers\Catalog.php on line 54.
+ 1 FCPATH\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('C:\\xampp\\htdocs\\lavadera2.0\\client\\vendor\\composer/../../app/Controllers/Catalog.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Catalog')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Catalog')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('api/machines')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\lavadera2.0\\client\\index.php')
