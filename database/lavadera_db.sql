@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2026 at 03:26 PM
+-- Generation Time: Dec 02, 2026 at 05:59 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -24,6 +24,19 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `admin_login_tokens`
+--
+
+CREATE TABLE `admin_login_tokens` (
+  `token_hash` char(64) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `laundry_orders`
 --
 
@@ -39,6 +52,50 @@ CREATE TABLE `laundry_orders` (
   `order_status` varchar(32) NOT NULL DEFAULT 'Pending',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `laundry_orders`
+--
+
+INSERT INTO `laundry_orders` (`order_id`, `tracking_no`, `user_id`, `service_id`, `machine_id`, `scheduled_at`, `weight_load`, `total_price`, `order_status`, `created_at`) VALUES
+(1, 'LAV-9CFF52', 1, 1, NULL, NULL, 3.00, 570.00, 'Completed', '2026-11-29 06:00:57'),
+(2, 'LAV-8D3D5E', 1, 2, 1, NULL, 3.00, 570.00, 'Confirmed', '2026-12-02 08:55:09');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `notification_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `type` varchar(32) NOT NULL,
+  `title` varchar(190) NOT NULL,
+  `message` text NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notification_preferences`
+--
+
+CREATE TABLE `notification_preferences` (
+  `user_id` int(11) NOT NULL,
+  `order_updates` tinyint(1) NOT NULL DEFAULT 1,
+  `promotions` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `notification_preferences`
+--
+
+INSERT INTO `notification_preferences` (`user_id`, `order_updates`, `promotions`) VALUES
+(1, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -153,12 +210,35 @@ CREATE TABLE `washing_machines` (
   `machine_type` varchar(20) NOT NULL DEFAULT 'Washer',
   `status` varchar(32) NOT NULL DEFAULT 'Available',
   `picture` varchar(255) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `sensor_last_seen_at` datetime DEFAULT NULL,
+  `sensor_vibration_active` tinyint(1) NOT NULL DEFAULT 0,
+  `cycle_started_at` datetime DEFAULT NULL,
+  `cycle_finished_at` datetime DEFAULT NULL,
+  `estimated_cycle_minutes` smallint(5) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `washing_machines`
+--
+
+INSERT INTO `washing_machines` (`machine_id`, `machine_name`, `machine_type`, `status`, `picture`, `created_at`, `sensor_last_seen_at`, `sensor_vibration_active`, `cycle_started_at`, `cycle_finished_at`, `estimated_cycle_minutes`) VALUES
+(1, 'Machine 01', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', '2026-12-02 17:07:02', 0, NULL, NULL, NULL),
+(2, 'Machine 02', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL),
+(3, 'Machine 03', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL),
+(4, 'Machine 04', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL);
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admin_login_tokens`
+--
+ALTER TABLE `admin_login_tokens`
+  ADD PRIMARY KEY (`token_hash`),
+  ADD KEY `idx_admin_login_tokens_expiry` (`expires_at`),
+  ADD KEY `fk_admin_login_tokens_user` (`user_id`);
 
 --
 -- Indexes for table `laundry_orders`
@@ -170,6 +250,20 @@ ALTER TABLE `laundry_orders`
   ADD KEY `idx_laundry_orders_service` (`service_id`),
   ADD KEY `idx_laundry_orders_status` (`order_status`),
   ADD KEY `idx_laundry_orders_machine_schedule` (`machine_id`,`scheduled_at`);
+
+--
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`notification_id`),
+  ADD KEY `idx_notifications_user_created` (`user_id`,`created_at`),
+  ADD KEY `fk_notifications_order` (`order_id`);
+
+--
+-- Indexes for table `notification_preferences`
+--
+ALTER TABLE `notification_preferences`
+  ADD PRIMARY KEY (`user_id`);
 
 --
 -- Indexes for table `services`
@@ -212,7 +306,13 @@ ALTER TABLE `washing_machines`
 -- AUTO_INCREMENT for table `laundry_orders`
 --
 ALTER TABLE `laundry_orders`
-  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `services`
@@ -236,11 +336,17 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `washing_machines`
 --
 ALTER TABLE `washing_machines`
-  MODIFY `machine_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `machine_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `admin_login_tokens`
+--
+ALTER TABLE `admin_login_tokens`
+  ADD CONSTRAINT `fk_admin_login_tokens_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `laundry_orders`
@@ -248,18 +354,21 @@ ALTER TABLE `washing_machines`
 ALTER TABLE `laundry_orders`
   ADD CONSTRAINT `fk_laundry_orders_service` FOREIGN KEY (`service_id`) REFERENCES `services` (`service_id`),
   ADD CONSTRAINT `fk_laundry_orders_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
+
+--
+-- Constraints for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD CONSTRAINT `fk_notifications_order` FOREIGN KEY (`order_id`) REFERENCES `laundry_orders` (`order_id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_notifications_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `notification_preferences`
+--
+ALTER TABLE `notification_preferences`
+  ADD CONSTRAINT `fk_notification_preferences_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 COMMIT;
--- Initial public machine availability records.
-INSERT INTO `washing_machines` (`machine_name`, `machine_type`, `status`, `picture`) VALUES
-  ('Machine 01', 'Washer', 'Available', 'img/machine.png'),
-  ('Machine 02', 'Washer', 'Available', 'img/machine.png'),
-  ('Machine 03', 'Washer', 'Available', 'img/machine.png'),
-  ('Machine 04', 'Washer', 'Available', 'img/machine.png');
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
-
-
-
