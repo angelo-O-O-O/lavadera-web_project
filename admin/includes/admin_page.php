@@ -1,0 +1,211 @@
+<main class="main-content">
+        <header class="page-header">
+            <div><p class="eyebrow"><?= $section === 'dashboard' ? 'OVERVIEW' : 'WORKSPACE' ?></p><h1 class="mb-1"><?= $section === 'orders' ? 'Orders' : ($section === 'customers' ? 'Customer Management' : ($section === 'services' ? 'Services &amp; Pricing Management' : ($section === 'machines' ? 'Washing Machine Management' : ($section === 'reports' ? 'Sales &amp; Financial Reports' : admin_e(ucfirst($section)))))) ?></h1><p class="page-subtitle mb-0"><?= $section === 'dashboard' ? 'Welcome back, ' . admin_e($name) . '.' : ($section === 'customers' ? 'View and manage registered customer records and order activities.' : ($section === 'orders' ? 'Manage your laundry shop orders.' : ($section === 'services' ? 'Create, edit, price, and enable or disable laundry offerings for your shop.' : ($section === 'machines' ? 'Monitor real-time machine activity, status indicators, and operational conditions.' : ($section === 'reports' ? 'Comprehensive analytics, revenue breakdowns, and business summaries.' : 'Manage your laundry shop ' . strtolower(admin_e($section)) . '.'))))) ?></p></div>
+            <div class="page-header-actions">
+                <?php if ($section === 'dashboard'): ?><label class="view-sales-control"><span>View Sales:</span><select id="salesPeriod" class="form-select"><option value="monthly" <?= ($salesPeriod ?? 'monthly') === 'monthly' ? 'selected' : '' ?>>Monthly</option><option value="weekly" <?= ($salesPeriod ?? '') === 'weekly' ? 'selected' : '' ?>>Weekly</option><option value="yearly" <?= ($salesPeriod ?? '') === 'yearly' ? 'selected' : '' ?>>Yearly</option></select></label><?php endif ?>
+                <?php if ($section === 'reports'): ?><label class="view-sales-control"><span>Report Range:</span><select id="reportPeriod" class="form-select"><option value="monthly" <?= ($salesPeriod ?? 'monthly') === 'monthly' ? 'selected' : '' ?>>Monthly</option><option value="weekly" <?= ($salesPeriod ?? '') === 'weekly' ? 'selected' : '' ?>>Weekly</option><option value="yearly" <?= ($salesPeriod ?? '') === 'yearly' ? 'selected' : '' ?>>Yearly</option></select></label><?php endif ?>
+                <?php if ($section === 'machines'): ?><button class="add-service-button" type="button" id="addMachineButton"><span aria-hidden="true">＋</span> Add New Machine</button><?php endif ?>
+                <?php if ($section === 'services'): ?><button class="add-service-button" type="button" id="addServiceButton"><span aria-hidden="true">＋</span> Add New Service</button><?php elseif (!in_array($section,['machines','reports'],true)): ?><div class="date-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><?= date('l, F j, Y') ?></span></div><?php endif ?>
+            </div>
+        </header>
+        <?php if (!empty($error)): ?><div class="alert alert-danger admin-alert" role="alert"><span class="alert-icon" aria-hidden="true">!</span><?= admin_e($error) ?></div><?php endif ?>
+        <?php if ($section==='machines'): ?>
+            <?php if (!empty($rows)): ?>
+                <section class="machine-grid" id="machine-status-board" data-status-url="<?= admin_base_url('actions.php?action=machine-statuses') ?>" aria-label="Washing machines">
+                    <?php foreach ($rows as $machine): ?>
+                        <article class="machine-card" data-machine-id="<?= (int)$machine['machine_id'] ?>">
+                            <span class="machine-icon" aria-hidden="true">▦</span>
+                            <div class="machine-card-copy">
+                                <span class="eyebrow">MACHINE <?= admin_e(str_pad((string)$machine['machine_id'],2,'0',STR_PAD_LEFT)) ?></span>
+                                <h2><?= admin_e($machine['machine_name']) ?></h2>
+                                <p><?= admin_e($machine['machine_type'] ?? 'Washer') ?></p>
+                            </div>
+                            <form method="post" action="<?= admin_url('machine-update') ?>">
+                                <?= admin_csrf() ?>
+                                <input type="hidden" name="machine_id" value="<?= (int)$machine['machine_id'] ?>">
+                                <select name="status" class="machine-status-select" aria-label="Update <?= admin_e($machine['machine_name']) ?> status" onchange="this.form.submit()">
+                                    <?php foreach (['Available','In Use','Maintenance'] as $status): ?><option <?= (string)$machine['status']===$status?'selected':'' ?>><?= admin_e($status) ?></option><?php endforeach ?>
+                                </select>
+                            </form>
+                            <p class="machine-sensor-connection" data-sensor-connection>Sensor: checking…</p>
+                            <div class="machine-cycle-alert<?= !empty($machine['cycle_finished_at']) ? ' is-finished' : '' ?>" role="status">
+                                <p data-cycle-message><?= !empty($machine['cycle_finished_at']) ? 'Cycle may have finished — check the machine.' : 'Cycle completion alerts appear here.' ?></p>
+                                <form method="post" action="<?= admin_url('machines/cycle/acknowledge') ?>"><?= admin_csrf() ?><input type="hidden" name="machine_id" value="<?= (int)$machine['machine_id'] ?>"><button type="submit" data-cycle-ack <?= empty($machine['cycle_finished_at']) ? 'disabled' : '' ?>>Acknowledge alert</button></form>
+                            </div>
+                            <form method="post" action="<?= admin_url('machines/estimate') ?>" class="machine-estimate-form">
+                                <?= admin_csrf() ?><input type="hidden" name="machine_id" value="<?= (int)$machine['machine_id'] ?>">
+                                <label>Estimated cycle duration (minutes)<input type="number" name="estimated_cycle_minutes" min="1" max="600" value="<?= admin_e((string)($machine['estimated_cycle_minutes'] ?? '')) ?>" placeholder="Set to show client ETA"></label>
+                                <button type="submit">Save estimate</button>
+                            </form>
+                        </article>
+                    <?php endforeach ?>
+                </section>
+                <p id="machine-status-update" class="page-subtitle mt-3" role="status">Machine status refreshes from the database every five seconds.</p>
+            <?php else: ?>
+                <section class="machine-empty-state"><span class="machine-icon" aria-hidden="true">▦</span><div><h2>No Washing Machines Registered</h2><p>Add your first washer or dryer unit to monitor its availability and condition.</p></div></section>
+            <?php endif ?>
+            <dialog class="customer-edit-dialog machine-dialog" id="machineDialog"><form method="post" action="<?= admin_url('machines/save') ?>" class="customer-edit-form"><?= admin_csrf() ?><div class="customer-dialog-heading"><div><h2>Add New Washing Machine</h2></div><button class="dialog-close" type="button" id="closeMachineDialog" aria-label="Close">×</button></div><label>Machine Name<input class="form-control" name="machine_name" maxlength="100" placeholder="e.g. Washer 01" required></label><label>Machine Type<select class="form-select" name="machine_type"><option>Washer</option><option>Dryer</option></select></label><label>Initial Status<select class="form-select" name="status"><option>Available</option><option>Maintenance</option></select></label><button class="machine-save-button" type="submit">Save Machine</button></form></dialog>
+        <?php elseif ($section==='settings'): ?>
+            <div class="settings-feedback settings-success" role="status"><?= admin_e(session()->getFlashdata('settings_success') ?? '') ?></div>
+            <div class="settings-feedback settings-error" role="alert"><?= admin_e(session()->getFlashdata('settings_error') ?? '') ?></div>
+            <section class="settings-panel mb-4" aria-labelledby="admin-profile-title">
+                <header><span class="settings-panel-icon">♙</span><div><h2 id="admin-profile-title">Admin Profile Settings</h2><p>Update the administrator account details and sign-in password.</p></div></header>
+                <form method="post" action="<?= admin_url('settings/profile/save') ?>" class="settings-form"><?= admin_csrf() ?>
+                    <div class="settings-fields">
+                        <label>Full name<input class="form-control" name="full_name" maxlength="150" value="<?= admin_e($adminProfile['full_name'] ?? '') ?>" required></label>
+                        <label>Email address<input class="form-control" type="email" name="email" maxlength="190" value="<?= admin_e($adminProfile['email'] ?? '') ?>" required></label>
+                        <label>Phone number<input class="form-control" name="phone" maxlength="11" value="<?= admin_e($adminProfile['phone'] ?? '') ?>"></label>
+                    </div>
+                    <div class="settings-password-fields">
+                        <label>Current password<input class="form-control" type="password" name="current_password" autocomplete="current-password" placeholder="Required only to change password"></label>
+                        <label>New password<input class="form-control" type="password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current password"></label>
+                        <label>Confirm new password<input class="form-control" type="password" name="confirm_password" minlength="8" autocomplete="new-password"></label>
+                    </div>
+                    <button class="settings-save-button" type="submit">Save Admin Profile</button>
+                </form>
+            </section>
+            <section class="settings-panel mb-4" aria-labelledby="shop-settings-title">
+                <header><span class="settings-panel-icon">⌂</span><div><h2 id="shop-settings-title">Shop Management</h2><p>Manage the shop information shown to customers.</p></div></header>
+                <form method="post" action="<?= admin_url('settings/shop/save') ?>" class="settings-form"><?= admin_csrf() ?>
+                    <div class="settings-fields">
+                        <label>Shop name<input class="form-control" name="shop_name" maxlength="150" value="<?= admin_e($shopSettings['shop_name'] ?? 'Lavadera Laundry Shop') ?>" required></label>
+                        <label>Contact email<input class="form-control" type="email" name="contact_email" maxlength="190" value="<?= admin_e($shopSettings['contact_email'] ?? 'support@lavadera.com') ?>" required></label>
+                        <label>Operating hours<input class="form-control" name="operating_hours" maxlength="255" value="<?= admin_e($shopSettings['operating_hours'] ?? 'Mon - Sun: 8:00 AM - 8:00 PM') ?>" required></label>
+                        <label>Payment methods<input class="form-control" name="payment_methods" maxlength="255" value="<?= admin_e($shopSettings['payment_methods'] ?? 'Cash, GCash') ?>" required></label>
+                    </div>
+                    <button class="settings-save-button" type="submit">Save Shop Settings</button>
+                </form>
+            </section>
+            <section class="settings-panel mb-4" aria-labelledby="addon-settings-title">
+                <header><span class="settings-panel-icon">＋</span><div><h2 id="addon-settings-title">Service Add-ons</h2><p>Add or update optional service charges.</p></div></header>
+                <form class="settings-form" method="post" action="<?= admin_url('addons/save') ?>"><?= admin_csrf() ?>
+                    <div class="settings-fields settings-addon-fields">
+                        <label>Add-on ID<input class="form-control" type="number" name="addon_id" placeholder="Blank to add a new add-on"></label>
+                        <label>Add-on name<input class="form-control" name="addon_name" placeholder="Add-on name" required></label>
+                        <label>Price<input class="form-control" type="number" name="price" min="0" step="0.01" placeholder="Price" required></label>
+                        <label class="settings-checkbox"><input type="checkbox" name="is_active" checked> Active</label>
+                    </div>
+                    <button class="settings-save-button" type="submit">Save Add-on</button>
+                </form>
+            </section>
+        <?php endif ?>
+        <?php if ($section === 'customers' && isset($rows)): ?>
+            <section class="summary-grid customer-summary mb-4" aria-label="Customer summary">
+                <article class="summary-card orders-stat"><span class="summary-label">Total customers</span><strong><?= number_format((int)$totalCustomers) ?></strong></article>
+                <article class="summary-card revenue-stat"><span class="summary-label">Active customers</span><strong><?= number_format((int)$activeCustomers) ?></strong></article>
+                <article class="summary-card customers-stat"><span class="summary-label">Total revenue</span><strong>₱<?= number_format((float)$customerRevenue,2) ?></strong></article>
+            </section>
+            <section class="admin-card table-card customer-table-card">
+                <div class="table-responsive"><table class="table admin-table customer-table mb-0">
+                    <thead><tr><th>Customer Name</th><th>Contact Information</th><th>Total Orders</th><th>Total Spent</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                    <?php if ($rows === []): ?><tr><td colspan="6" class="empty-row">No registered customers yet.</td></tr><?php endif ?>
+                    <?php foreach ($rows as $customer): ?>
+                        <tr>
+                            <td><div class="customer-name-cell"><span class="customer-avatar"><?= admin_e(strtoupper(substr((string)$customer['full_name'],0,1))) ?></span><span><strong><?= admin_e($customer['full_name']) ?></strong><small>Joined <?= admin_e(date('M j, Y',strtotime($customer['created_at']))) ?></small></span></div></td>
+                            <td><strong class="customer-email"><?= admin_e($customer['email']) ?></strong><small class="customer-phone"><?= admin_e($customer['phone'] ?? '') ?></small></td>
+                            <td><span class="orders-count-pill"><?= number_format((int)$customer['total_orders']) ?> orders</span></td>
+                            <td class="customer-spent">₱<?= number_format((float)$customer['total_spent'],2) ?></td>
+                            <td><span class="customer-status <?= (int)$customer['is_active'] === 1 ? 'is-active' : 'is-inactive' ?>"><i></i><?= (int)$customer['is_active'] === 1 ? 'Active' : 'Inactive' ?></span></td>
+                            <td><div class="customer-actions">
+                                <button class="customer-action edit-customer" type="button" data-user-id="<?= (int)$customer['user_id'] ?>" data-name="<?= admin_e($customer['full_name'],'attr') ?>" data-email="<?= admin_e($customer['email'],'attr') ?>" data-phone="<?= admin_e($customer['phone'] ?? '', 'attr') ?>">Edit</button>
+                                <form method="post" action="<?= admin_url('customers/status') ?>" onsubmit="return confirm('<?= (int)$customer['is_active'] === 1 ? 'Deactivate' : 'Reactivate' ?> this customer account?')"><?= admin_csrf() ?><input type="hidden" name="user_id" value="<?= (int)$customer['user_id'] ?>"><input type="hidden" name="is_active" value="<?= (int)$customer['is_active'] === 1 ? 0 : 1 ?>"><button class="customer-action <?= (int)$customer['is_active'] === 1 ? 'delete-customer' : 'activate-customer' ?>" type="submit"><?= (int)$customer['is_active'] === 1 ? 'Delete' : 'Activate' ?></button></form>
+                            </div></td>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table></div>
+            </section>
+            <dialog class="customer-edit-dialog" id="customerEditDialog">
+                <form method="post" action="<?= admin_url('customers/save') ?>" class="customer-edit-form"><?= admin_csrf() ?>
+                    <input type="hidden" name="user_id" id="editCustomerId">
+                    <div class="customer-dialog-heading"><div><p class="eyebrow">CUSTOMER RECORD</p><h2>Edit customer</h2></div><button class="dialog-close" type="button" id="closeCustomerDialog" aria-label="Close">×</button></div>
+                    <label>Full name<input class="form-control" name="full_name" id="editCustomerName" maxlength="150" required></label>
+                    <label>Email<input class="form-control" type="email" name="email" id="editCustomerEmail" maxlength="190" required></label>
+                    <label>Phone<input class="form-control" name="phone" id="editCustomerPhone" maxlength="11"></label>
+                    <div class="customer-dialog-actions"><button class="customer-action" type="button" id="cancelCustomerEdit">Cancel</button><button class="customer-action edit-customer" type="submit">Save changes</button></div>
+                </form>
+            </dialog>
+        <?php endif ?>
+        <?php if ($section === 'dashboard' && isset($total)): ?>
+            <section class="summary-grid dashboard-stats mb-4" aria-label="Shop summary">
+                <article class="summary-card revenue-stat"><span class="summary-label">Monthly revenue</span><strong>₱<?= number_format((float)$revenue,2) ?></strong></article>
+                <article class="summary-card orders-stat"><span class="summary-label">Total orders</span><strong><?= number_format((int)$total) ?></strong></article>
+                <article class="summary-card pending-stat"><span class="summary-label">Pending orders</span><strong><?= number_format((int)$pending) ?></strong></article>
+                <article class="summary-card customers-stat"><span class="summary-label">Registered customers</span><strong><?= number_format((int)$customers) ?></strong></article>
+            </section>
+            <?php
+                $values=$salesValues ?? [0,0,0,0];
+                $labels=$salesLabels ?? ['Week 1','Week 2','Week 3','Week 4'];
+                $pointCount=max(1,count($values));
+                $maximum=max(array_map('floatval',$values)) ?: 1;
+                $left=64; $right=930; $top=24; $bottom=204;
+                $points=[];
+                foreach ($values as $index=>$value) {
+                    $x=$pointCount===1 ? ($left+$right)/2 : $left+($right-$left)*$index/($pointCount-1);
+                    $y=$bottom-((float)$value/$maximum)*($bottom-$top);
+                    $points[]=['x'=>$x,'y'=>$y,'value'=>(float)$value,'label'=>$labels[$index] ?? ''];
+                }
+            ?>
+            <section class="admin-card sales-card mb-4" aria-labelledby="sales-title">
+                <header class="sales-card-heading"><h2 id="sales-title"><?= admin_e(ucfirst($salesPeriod ?? 'monthly')) ?> Sales Overview</h2><span><?= admin_e(strtoupper($salesPeriod ?? 'monthly')) ?> REPORT</span></header>
+                <div class="sales-chart-wrap">
+                    <svg class="sales-chart" viewBox="0 0 960 260" role="img" aria-label="Sales by <?= admin_e($salesPeriod ?? 'month') ?> period">
+                        <?php for ($tick=0;$tick<=4;$tick++): $y=$top+($bottom-$top)*$tick/4; $tickValue=$maximum*(4-$tick)/4; ?>
+                            <line class="chart-grid-line" x1="<?= $left ?>" y1="<?= $y ?>" x2="<?= $right ?>" y2="<?= $y ?>" />
+                            <text class="chart-axis-label" x="5" y="<?= $y+4 ?>">₱<?= number_format($tickValue,0) ?></text>
+                        <?php endfor ?>
+                        <polyline class="chart-line" points="<?= admin_e(implode(' ',array_map(static fn($point)=>round($point['x'],1).','.round($point['y'],1),$points))) ?>" />
+                        <?php foreach ($points as $point): ?>
+                            <circle class="chart-point" cx="<?= $point['x'] ?>" cy="<?= $point['y'] ?>" r="5" />
+                            <text class="chart-axis-label chart-x-label" x="<?= $point['x'] ?>" y="239" text-anchor="middle"><?= admin_e($point['label']) ?></text>
+                        <?php endforeach ?>
+                    </svg>
+                </div>
+            </section>
+        <?php elseif ($section === 'reports' && isset($completedOrders, $cancelledOrders, $reportRows)): ?>
+            <section class="summary-grid report-summary mb-4" aria-label="Report summary"><article class="summary-card revenue-stat"><span class="summary-label"><?= admin_e(strtoupper($salesPeriod ?? 'monthly')) ?> REVENUE</span><strong>₱<?= number_format((float)$revenue,2) ?></strong><span class="report-stat-icon">▱</span></article><article class="summary-card orders-stat"><span class="summary-label">COMPLETED ORDERS</span><strong><?= number_format((int)$completedOrders) ?></strong><span class="report-stat-icon">✓</span></article><article class="summary-card cancelled-stat"><span class="summary-label">CANCELLED ORDERS</span><strong><?= number_format((int)$cancelledOrders) ?></strong><span class="report-stat-icon">×</span></article></section>
+            <?php $maxSales=max(1,...array_map('floatval',$salesValues ?? [0])); ?>
+            <section class="report-panels mb-4"><article class="admin-card popular-services-card"><h2><span>◇</span> Most Popular Services</h2><?php if (empty($popularServices)): ?><p class="report-empty">No service data available for this period.</p><?php else: ?><ul class="popular-service-list"><?php foreach ($popularServices as $service): ?><li><span><?= admin_e($service['service_name'] ?? 'Service') ?></span><strong><?= number_format((int)$service['orders']) ?> orders</strong></li><?php endforeach ?></ul><?php endif ?></article><article class="admin-card report-chart-card"><header class="table-card-heading"><h2><span>▮</span> Sales Trend Overview</h2><span class="report-period-pill"><?= admin_e(strtoupper($salesPeriod ?? 'monthly')) ?> REPORT</span></header><div class="report-chart" role="img" aria-label="Sales trend overview"><?php foreach (($salesValues ?? []) as $i=>$value): ?><div class="report-chart-column"><span class="report-bar-value">₱<?= number_format((float)$value,0) ?></span><div class="report-bar-track"><i style="height:<?= max(2,(float)$value/$maxSales*100) ?>%"></i></div><span class="report-bar-label"><?= admin_e($salesLabels[$i] ?? '') ?></span></div><?php endforeach ?></div></article></section>
+            <section class="admin-card table-card report-breakdown"><div class="table-card-heading"><h2><?= admin_e(ucfirst($salesPeriod ?? 'monthly')) ?> Sales Breakdown</h2></div><div class="table-responsive"><table class="table admin-table mb-0"><thead><tr><th>Time Period / Date</th><th>Completed Orders</th><th>Sales Total</th></tr></thead><tbody><?php foreach (($reportLabels ?? []) as $i=>$label): ?><tr><td><?= admin_e($label) ?></td><td><?= number_format((int)($reportRows[$i]['orders'] ?? 0)) ?></td><td>₱<?= number_format((float)($reportRows[$i]['sales'] ?? 0),2) ?></td></tr><?php endforeach ?></tbody></table></div></section>
+        <?php elseif (isset($total)): ?>
+            <div class="summary-grid mb-4"><article class="summary-card"><span class="summary-label">Total orders</span><strong><?= number_format((int)$total) ?></strong></article><article class="summary-card"><span class="summary-label">Pending</span><strong><?= number_format((int)$pending) ?></strong></article><article class="summary-card"><span class="summary-label">Revenue</span><strong>₱<?= number_format((float)$revenue,2) ?></strong></article></div>
+        <?php endif ?>
+        <?php if ($section === 'services' && isset($rows)): ?>
+            <?php if ($message=session()->getFlashdata('message')): ?><div class="alert alert-info admin-alert" role="status"><?= admin_e($message) ?></div><?php endif ?>
+            <section class="admin-card table-card services-table-card"><div class="table-responsive"><table class="table admin-table services-table mb-0">
+                <thead><tr><th>Service Name</th><th>Description</th><th>Price</th><th>Pricing Unit</th><th>Est. Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                <?php if ($rows === []): ?><tr><td colspan="7" class="empty-row">No services have been added yet.</td></tr><?php endif ?>
+                <?php foreach ($rows as $service): $active=(int)$service['is_active']===1; $unit=['per_kg'=>'Per Kg','per_5kg'=>'Per 5kg','per_7kg'=>'Per 7kg'][$service['pricing_unit']] ?? admin_e($service['pricing_unit']); ?>
+                    <tr><td><div class="service-name-cell"><span class="service-icon" aria-hidden="true">♧</span><strong><?= admin_e($service['service_name']) ?></strong></div></td><td><?= admin_e($service['description'] ?? '') ?></td><td class="service-price">₱<?= number_format((float)$service['price'],2) ?></td><td><span class="pricing-unit-pill"><?= admin_e($unit) ?></span></td><td>—</td><td><span class="customer-status <?= $active?'is-active':'is-inactive' ?>"><i></i><?= $active?'Active':'Inactive' ?></span></td><td><div class="service-actions">
+                        <button class="service-action edit-service" type="button" data-id="<?= (int)$service['service_id'] ?>" data-name="<?= admin_e($service['service_name'],'attr') ?>" data-category="<?= admin_e($service['laundry_category'] ?? '', 'attr') ?>" data-description="<?= admin_e($service['description'] ?? '', 'attr') ?>" data-price="<?= admin_e((string)$service['price'],'attr') ?>" data-unit="<?= admin_e($service['pricing_unit'],'attr') ?>" data-active="<?= $active?'1':'0' ?>" aria-label="Edit <?= admin_e($service['service_name'],'attr') ?>">✎ Edit</button>
+                        <form method="post" action="<?= admin_url('services/status') ?>"><?= admin_csrf() ?><input type="hidden" name="service_id" value="<?= (int)$service['service_id'] ?>"><input type="hidden" name="is_active" value="<?= $active?0:1 ?>"><button class="service-icon-action" type="submit" aria-label="<?= $active?'Disable':'Enable' ?> <?= admin_e($service['service_name'],'attr') ?>" title="<?= $active?'Disable':'Enable' ?> service"><?= $active?'◉':'◎' ?></button></form>
+                        <form method="post" action="<?= admin_url('services/delete') ?>" onsubmit="return confirm('Delete this service? If it has order history, it will be disabled instead.')"><?= admin_csrf() ?><input type="hidden" name="service_id" value="<?= (int)$service['service_id'] ?>"><button class="service-icon-action delete-service" type="submit" aria-label="Delete <?= admin_e($service['service_name'],'attr') ?>" title="Delete service">♲</button></form>
+                    </div></td></tr>
+                <?php endforeach ?>
+                </tbody></table></div></section>
+            <dialog class="customer-edit-dialog service-edit-dialog" id="serviceDialog"><form method="post" action="<?= admin_url('services/save') ?>" class="customer-edit-form"><?= admin_csrf() ?><input type="hidden" name="service_id" id="serviceId"><div class="customer-dialog-heading"><div><p class="eyebrow">SERVICE CATALOG</p><h2 id="serviceDialogTitle">Add New Service</h2></div><button class="dialog-close" type="button" id="closeServiceDialog" aria-label="Close">×</button></div>
+                <label>Service name<input class="form-control" name="service_name" id="serviceName" maxlength="150" required></label><label>Description<input class="form-control" name="description" id="serviceDescription"></label>
+                <label>Category<select class="form-select" name="laundry_category" id="serviceCategory"><option value="">No category</option><option value="clothes_pillowcases">Clothes &amp; pillowcases</option><option value="blankets_comforters_bedcovers">Blankets &amp; bed covers</option></select></label>
+                <div class="service-form-row"><label>Price<input class="form-control" type="number" name="price" id="servicePrice" min="0" step="0.01" required></label><label>Pricing unit<select class="form-select" name="pricing_unit" id="serviceUnit"><option value="per_kg">Per Kg</option><option value="per_5kg">Per 5kg</option><option value="per_7kg">Per 7kg</option></select></label></div>
+                <label class="service-active-check"><input type="checkbox" name="is_active" id="serviceActive" value="1" checked> Active and available to customers</label><div class="customer-dialog-actions"><button class="customer-action" type="button" id="cancelServiceEdit">Cancel</button><button class="customer-action edit-customer" type="submit">Save service</button></div>
+            </form></dialog>
+        <?php elseif (isset($orders)): ?>
+            <section class="admin-card table-card"><div class="table-card-heading"><div><h2><?= $section === 'dashboard' ? 'Recent Laundry Orders' : 'Laundry Orders' ?></h2></div><?php if ($section === 'dashboard'): ?><a class="view-all-button" href="<?= admin_url('orders') ?>">View All</a><?php endif ?></div>
+            <div class="table-responsive"><table class="table admin-table mb-0">
+                <thead><tr><th>Tracking No</th><th>Customer</th><th>Service</th><th>Total</th><th>Status</th><?php if ($section !== 'dashboard'): ?><th>Created</th><?php endif ?></tr></thead>
+                <tbody><?php if ($orders === []): ?><tr><td colspan="<?= $section === 'dashboard' ? 5 : 6 ?>" class="empty-row">No laundry orders yet. New customer bookings will appear here.</td></tr><?php endif ?><?php foreach ($orders as $row): ?>
+                    <tr><td class="tracking-cell"><?= admin_e($row['tracking_no']) ?></td><td><?= admin_e($row['full_name']??'') ?></td><td><?= admin_e($row['service_name']??'') ?></td><td>₱<?= number_format((float)$row['total_price'],2) ?></td>
+                    <td><?php if ($section === 'orders'): ?><form method="post" action="<?= admin_url('orders/status') ?>"><?= admin_csrf() ?><input type="hidden" name="order_id" value="<?= (int)$row['order_id'] ?>"><select name="order_status" class="form-select form-select-sm" aria-label="Update order <?= admin_e($row['tracking_no']) ?> status" onchange="this.form.submit()"><?php foreach (['Pending','Confirmed','Washing','Drying','Folding','Ready for Pickup','Completed','Cancelled'] as $status): ?><option <?= $row['order_status']===$status?'selected':'' ?>><?= admin_e($status) ?></option><?php endforeach ?></select></form><?php else: ?><span class="status-pill"><?= admin_e($row['order_status']) ?></span><?php endif ?></td><?php if ($section !== 'dashboard'): ?><td><?= admin_e($row['created_at']) ?></td><?php endif ?></tr>
+                <?php endforeach ?></tbody>
+            </table></div></section>
+        <?php elseif (!in_array($section,['customers','services','machines'],true) && isset($rows) && $rows !== []): ?>
+            <section class="admin-card table-card"><div class="table-card-heading"><div><h2><?= $section === 'settings' ? 'Current Service Add-ons' : admin_e(ucfirst($section)) ?></h2></div></div><div class="table-responsive"><table class="table admin-table mb-0"><thead><tr><?php foreach (array_keys($rows[0]??[]) as $col): ?><th><?= admin_e(ucwords(str_replace('_',' ',$col))) ?></th><?php endforeach ?></tr></thead>
+                <tbody><?php foreach ($rows as $row): ?><tr><?php foreach ($row as $col=>$value): ?><td><?php if ($section==='machines' && $col==='status'): ?><form method="post" action="<?= admin_url('machine-update') ?>"><?= admin_csrf() ?><input type="hidden" name="machine_id" value="<?= (int)$row['machine_id'] ?>"><select name="status" class="form-select form-select-sm" onchange="this.form.submit()"><?php foreach (['Available','In Use','Maintenance'] as $status): ?><option <?= (string)$value===$status?'selected':'' ?>><?= admin_e($status) ?></option><?php endforeach ?></select></form><?php else: ?><?= admin_e((string)$value) ?><?php endif ?></td><?php endforeach ?></tr><?php endforeach ?></tbody>
+            </table></div></section>
+        <?php elseif (!in_array($section,['customers','services','machines'],true) && isset($rows)): ?>
+            <div class="card text-center text-muted py-5">No <?= admin_e($section === 'machines' ? 'washing machines' : ($section === 'services' ? 'services' : ($section === 'settings' ? 'add-ons' : 'customers'))) ?> have been added yet.</div>
+        <?php endif ?>
+    </main>
+</div>
+
