@@ -1,84 +1,32 @@
 <?php
-require_once __DIR__.'/../includes/auth.php'; client_require_customer();
-$orders=[];
-try{$id=(int)$_SESSION['user_id'];$s=client_db()->prepare('SELECT o.*,s.service_name,m.machine_name,m.machine_type FROM laundry_orders o JOIN services s ON s.service_id=o.service_id LEFT JOIN washing_machines m ON m.machine_id=o.machine_id WHERE o.user_id=? ORDER BY o.created_at DESC');$s->bind_param('i',$id);$s->execute();$orders=$s->get_result()->fetch_all(MYSQLI_ASSOC);$s->close();}catch(Throwable $e){error_log('Order history failed: '.$e->getMessage());}
+require_once __DIR__.'/../includes/auth.php';client_require_customer();
+$activePage='orders';$orders=[];$queryError=false;
+try{$id=(int)$_SESSION['user_id'];$s=client_db()->prepare("SELECT o.*,s.service_name,COALESCE(oa.addon_names,'') addon_names,wm.machine_name washer_name,dm.machine_name dryer_name FROM laundry_orders o JOIN services s ON s.service_id=o.service_id LEFT JOIN (SELECT order_id,GROUP_CONCAT(addon_name ORDER BY addon_name SEPARATOR ', ') addon_names FROM laundry_order_addons GROUP BY order_id) oa ON oa.order_id=o.order_id LEFT JOIN washing_machines wm ON wm.machine_id=o.washer_machine_id LEFT JOIN washing_machines dm ON dm.machine_id=o.dryer_machine_id WHERE o.user_id=? ORDER BY o.created_at DESC,o.order_id DESC");$s->bind_param('i',$id);$s->execute();$orders=$s->get_result()->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Order history failed: '.$e->getMessage());$queryError=true;}
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f4f8fb">
-    <title>My orders | Lavadera</title>
-    <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/global.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/index.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/account.css') ?>">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-</head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f8fb"><title>My orders | Lavadera</title><link rel="stylesheet" href="<?=base_url('assets/css/bootstrap.css')?>"><link rel="stylesheet" href="<?=base_url('assets/css/global.css')?>"><link rel="stylesheet" href="<?=base_url('assets/css/index.css')?>"><link rel="stylesheet" href="<?=base_url('assets/css/account.css')?>"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"></head>
 <body class="account-page customer-app home-page landing-page">
-    <?php $activePage='orders'; include __DIR__.'/../includes/navbar.php'; ?>
-
+    <?php include __DIR__.'/../includes/navbar.php'; ?>
     <main class="container account-shell customer-shell">
-        <section class="account-welcome customer-welcome customer-welcome-compact">
-            <div>
-                <p class="account-kicker home-eyebrow">YOUR LAVADERA ACCOUNT</p>
-                <h1>My orders</h1>
-                <p>Review your laundry bookings, tracking numbers, and order status.</p>
-            </div>
-            <a class="customer-welcome-link home-btn-primary" href="<?= site_url('account') ?>#machine-status">Choose a machine <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </section>
-
-        <?php if ($orders === []): ?>
-            <section class="account-card customer-card home-service-card customer-empty-state text-center">
-                <span class="customer-empty-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
-                <p class="account-kicker home-eyebrow">NO BOOKINGS YET</p>
-                <h2>Your order history is empty.</h2>
-                <p class="account-muted mt-2">Once you place a booking, its tracking number and status will appear here.</p>
-                <a class="btn account-book-button customer-book-button home-btn-primary mt-2" href="<?= site_url('account') ?>#machine-status">Choose a machine <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </section>
-        <?php else: ?>
-            <div class="customer-orders-list">
-                <?php foreach ($orders as $order): ?>
-                    <?php $statusClass = match (strtolower((string) $order['order_status'])) {
-                        'completed' => 'is-completed',
-                        'cancelled' => 'is-cancelled',
-                        'washing', 'processing' => 'is-processing',
-                        default => 'is-pending',
-                    }; ?>
-                    <article class="account-card customer-card home-service-card customer-order-card">
-                        <div class="customer-order-main">
-                            <div class="customer-order-heading">
-                                <div>
-                                    <p class="account-kicker home-eyebrow">TRACKING NUMBER</p>
-                                    <h2><?= esc($order['tracking_no']) ?></h2>
-                                </div>
-                                <span class="customer-order-status <?= esc($statusClass) ?>"><?= esc($order['order_status']) ?></span>
-                            </div>
-                            <div class="customer-order-details">
-                                <span><i class="bi bi-basket2" aria-hidden="true"></i> <?= esc($order['service_name']) ?></span>
-                                <span><i class="bi bi-speedometer2" aria-hidden="true"></i> <?= esc($order['weight_load']) ?> kg</span>
-                                <?php if (!empty($order['machine_name'])): ?><span><i class="bi bi-gear" aria-hidden="true"></i> <?= esc($order['machine_name']) ?></span><?php endif ?>
-                                <?php if (!empty($order['scheduled_at'])): ?><span><i class="bi bi-clock" aria-hidden="true"></i> Requested start <?= esc($order['scheduled_at']) ?></span><?php endif ?>
-                                <span><i class="bi bi-calendar3" aria-hidden="true"></i> Booked <?= esc($order['created_at']) ?></span>
-                            </div>
+        <section class="account-welcome customer-welcome customer-welcome-compact"><div><p class="account-kicker home-eyebrow">YOUR LAVADERA ACCOUNT</p><h1>My orders</h1><p>Follow your booking, confirmed laundry weight, amount, and processing updates.</p></div><a class="customer-welcome-link home-btn-primary" href="<?=site_url('account')?>">Book a service <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></section>
+        <?php if($queryError): ?><section class="account-panel"><p class="mb-0">Your order history is temporarily unavailable.</p></section>
+        <?php elseif(!$orders): ?><section class="account-card customer-card home-service-card customer-empty-state text-center"><span class="customer-empty-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span><p class="account-kicker home-eyebrow">NO BOOKINGS YET</p><h2>Your order history is empty.</h2><p class="account-muted mt-2">Once you place a booking, its tracking number and status will appear here.</p><a class="btn account-book-button customer-book-button home-btn-primary mt-2" href="<?=site_url('account')?>">Book a service <i class="bi bi-arrow-right" aria-hidden="true"></i></a></section>
+        <?php else: ?><div class="customer-orders-list">
+            <?php foreach($orders as $order):
+                $status=(string)$order['order_status'];$statusClass=match(strtolower($status)){'completed'=>'is-completed','cancelled'=>'is-cancelled','washing','drying','folding','waiting for dryer'=>'is-processing',default=>'is-pending'};
+                $steps=['Booking placed','Weight and price confirmed'];if((int)$order['needs_washer']===1)$steps[]='Washing';if((int)$order['needs_dryer']===1)$steps[]='Drying';if((int)$order['needs_folding']===1)$steps[]='Folding';$ready=$order['delivery_method']==='Delivery'?'Ready for Delivery':'Ready for Pickup';$steps[]=$ready;$currentIndex=match($status){'Pending'=>0,'Confirmed'=>1,'Washing'=>array_search('Washing',$steps,true)?:1,'Waiting for Dryer'=>array_search('Drying',$steps,true)?:1,'Drying'=>array_search('Drying',$steps,true)?:1,'Folding'=>array_search('Folding',$steps,true)?:1,'Ready for Pickup','Ready for Delivery'=>count($steps)-1,'Completed'=>count($steps),default=>-1};
+            ?>
+                <article class="account-card customer-card home-service-card customer-order-card">
+                    <div class="customer-order-main"><div class="customer-order-heading"><div><p class="account-kicker home-eyebrow">TRACKING NUMBER</p><h2><?=client_e($order['tracking_no'])?></h2></div><span class="customer-order-status <?=client_e($statusClass)?>"><?=client_e($status)?></span></div>
+                        <div class="customer-order-details"><span><i class="bi bi-basket2" aria-hidden="true"></i> <?=client_e($order['service_name'])?></span><?php if($order['addon_names']!==''): ?><span><i class="bi bi-plus-circle" aria-hidden="true"></i> <?=client_e($order['addon_names'])?></span><?php endif ?><span><i class="bi bi-box-seam" aria-hidden="true"></i> <?=client_e($order['delivery_method'])?><?= $order['delivery_method']==='Delivery'&&$order['delivery_address']?' · '.client_e($order['delivery_address']):'' ?></span>
+                            <?php if($order['washer_name']): ?><span><i class="bi bi-gear" aria-hidden="true"></i> Washer: <?=client_e($order['washer_name'])?></span><?php endif ?><?php if($order['dryer_name']): ?><span><i class="bi bi-gear" aria-hidden="true"></i> Dryer: <?=client_e($order['dryer_name'])?></span><?php endif ?>
+                            <?php if($order['queue_position']): ?><span class="customer-queue-position"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Queue position #<?= (int)$order['queue_position'] ?>. <?=max(0,(int)$order['queue_position']-1)?> booking(s) ahead.</span><?php elseif($status==='Pending'): ?><span><i class="bi bi-info-circle" aria-hidden="true"></i> Pending onsite weighing and price confirmation</span><?php elseif($status==='Confirmed'): ?><span><i class="bi bi-check-circle" aria-hidden="true"></i> Weight and price confirmed; tracking started</span><?php endif ?>
+                            <?php if($order['weight_load']!==null): ?><span><i class="bi bi-speedometer2" aria-hidden="true"></i> <?=number_format((float)$order['weight_load'],2)?> kg</span><?php endif ?><span><i class="bi bi-calendar3" aria-hidden="true"></i> Booked <?=client_e(date('M j, Y g:i A',strtotime($order['created_at'])))?></span>
                         </div>
-                        <div class="customer-order-total">
-                            <span>Order total</span>
-                            <strong>₱<?= number_format((float) $order['total_price'], 2) ?></strong>
-                        </div>
-                    </article>
-                <?php endforeach ?>
-            </div>
-        <?php endif ?>
+                        <?php if($status!=='Cancelled'): ?><ol class="customer-order-progress" aria-label="Order progress"><?php foreach($steps as $index=>$step): ?><li class="<?=$currentIndex>=0&&$index<=$currentIndex?'is-done':''?> <?=$index===$currentIndex?'is-current':''?>"><span><?= $index+1 ?></span><small><?=client_e($step)?></small></li><?php endforeach ?></ol><?php else: ?><p class="customer-order-cancelled-note">This booking was cancelled.</p><?php endif ?>
+                    </div>
+                    <div class="customer-order-total"><span><?=$order['total_price']===null?'Amount due after weighing':'Confirmed amount'?></span><strong><?=$order['total_price']===null?'Onsite':('₱'.number_format((float)$order['total_price'],2))?></strong><small>Payment is settled onsite.</small></div>
+                </article>
+            <?php endforeach ?>
+        </div><?php endif ?>
     </main>
-</body>
-</html>
-
-
-
-
-
-
-
-
+</body></html>

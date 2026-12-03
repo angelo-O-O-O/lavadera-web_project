@@ -9,9 +9,13 @@ $name = (string)($_SESSION['full_name'] ?? 'Administrator');
 $data = ['section'=>$section,'name'=>$name,'rows'=>[],'orders'=>[],'salesPeriod'=>'monthly','salesLabels'=>[],'salesValues'=>[]];
 try {
     $db = admin_db();
-    if ($section === 'dashboard' || $section === 'orders') {
+    if ($section === 'dashboard') {
         $sql = 'SELECT o.order_id,o.tracking_no,o.total_price,o.order_status,o.created_at,u.full_name,s.service_name FROM laundry_orders o LEFT JOIN users u ON u.user_id=o.user_id LEFT JOIN services s ON s.service_id=o.service_id ORDER BY o.created_at DESC';
-        if ($section === 'dashboard') $sql .= ' LIMIT 8';
+        $sql .= ' LIMIT 8';
+        $data['orders'] = $db->query($sql)->fetch_all(MYSQLI_ASSOC);
+    }
+    if ($section === 'orders') {
+        $sql = "SELECT o.order_id,o.tracking_no,o.weight_load,o.total_price,o.order_status,o.created_at,o.delivery_method,o.delivery_address,o.washer_machine_id,o.dryer_machine_id,o.needs_washer,o.needs_dryer,o.needs_folding,o.queue_lane,o.queue_position,o.confirmed_at,u.full_name,s.service_name,s.pricing_unit,COALESCE(oa.addon_names,'') addon_names,wm.machine_name washer_name,dm.machine_name dryer_name FROM laundry_orders o LEFT JOIN users u ON u.user_id=o.user_id LEFT JOIN services s ON s.service_id=o.service_id LEFT JOIN (SELECT order_id,GROUP_CONCAT(addon_name ORDER BY addon_name SEPARATOR ', ') addon_names FROM laundry_order_addons GROUP BY order_id) oa ON oa.order_id=o.order_id LEFT JOIN washing_machines wm ON wm.machine_id=o.washer_machine_id LEFT JOIN washing_machines dm ON dm.machine_id=o.dryer_machine_id ORDER BY o.created_at DESC";
         $data['orders'] = $db->query($sql)->fetch_all(MYSQLI_ASSOC);
     }
     if ($section === 'dashboard') {

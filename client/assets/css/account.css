@@ -246,6 +246,55 @@ body.customer-app { padding-top: 6.5rem; }
 .customer-welcome-link { min-height: 3.1rem; padding: .8rem 1.3rem; border: 0; border-radius: .7rem; color: #fff; background: #283b91; font-size: .88rem; }
 .customer-welcome-link:hover { color: #fff; background: #1d679b; box-shadow: 0 .7rem 1.4rem rgb(39 55 131 / 18%); transform: translateY(-2px); }
 
+/* Service-first customer booking and order tracking */
+.customer-booking-modal .modal-dialog { max-width: 49rem; }
+.booking-step-caption { margin: 0 0 1rem; color: #728194; font-size: .76rem; font-weight: 700; }
+.booking-service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.booking-service-card { position: relative; display: grid; min-height: 9rem; gap: .35rem; padding: 1rem; border: 1px solid #dfe8ee; border-radius: .8rem; color: #142c46; background: #fff; text-align: left; transition: border-color 160ms ease,box-shadow 160ms ease,background 160ms ease; }
+.booking-service-card:hover,.booking-service-card.is-selected { border-color: #2586bf; background: #f5fafe; box-shadow: 0 0 0 2px rgb(37 134 191 / 10%); }
+.booking-service-card > strong { padding-right: 1.4rem; font-size: .9rem; }
+.booking-service-check { position: absolute; top: .75rem; right: .75rem; display: grid; width: 1.35rem; height: 1.35rem; place-items: center; border: 1px solid #d3e0e8; border-radius: 50%; color: transparent; background: #fff; }
+.booking-service-card.is-selected .booking-service-check { border-color: #2586bf; color: #fff; background: #2586bf; }
+.booking-service-category,.booking-service-description { color: #728194; font-size: .7rem; }
+.booking-service-price { margin-top: .25rem; color: #203a53; font-size: .8rem; font-weight: 750; }
+.booking-service-price small { color: #82919f; font-size: .67rem; font-weight: 500; }
+.booking-addon-title { margin: 1.15rem 0 .6rem; color: #263f56; font-size: .82rem; font-weight: 750; }
+.booking-addon-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+.booking-addon-card { display: flex; align-items: center; gap: .6rem; padding: .7rem; border: 1px solid #e2eaf0; border-radius: .65rem; cursor: pointer; }
+.booking-addon-card input { width: 1rem; height: 1rem; accent-color: #2586bf; }
+.booking-addon-card span { display: grid; gap: .12rem; }
+.booking-addon-card strong { color: #263f56; font-size: .72rem; }
+.booking-addon-card small { color: #728194; font-size: .67rem; }
+.booking-queue-preview,.booking-review { padding: 1rem; border: 1px solid #dce8ef; border-radius: .75rem; background: #f5f9fb; color: #536a7d; font-size: .8rem; line-height: 1.55; }
+.booking-queue-preview strong { display: block; margin-bottom: .35rem; color: #203a53; font-size: .92rem; }
+.booking-queue-preview p,.booking-review p { margin: .25rem 0 0; }
+.booking-fulfillment-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.booking-fulfillment-options label { display: flex; align-items: flex-start; gap: .55rem; padding: .9rem; border: 1px solid #dfe8ee; border-radius: .75rem; cursor: pointer; }
+.booking-fulfillment-options input { margin-top: .2rem; accent-color: #2586bf; }
+.booking-fulfillment-options span { display: grid; gap: .3rem; }
+.booking-fulfillment-options strong { color: #203a53; font-size: .82rem; }
+.booking-fulfillment-options small { color: #728194; font-size: .68rem; line-height: 1.45; }
+.booking-review { margin-top: 1rem; }
+.booking-review-note { color: #728194; font-size: .7rem; }
+.booking-step-actions { display: flex; justify-content: flex-end; gap: .55rem; margin-top: 1rem; }
+.booking-step-actions[hidden] { display: none; }
+.booking-success { padding: 1rem .25rem; text-align: center; }
+.booking-success > span { display: inline-grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; color: #287856; background: #e8f5ee; font-size: 1.8rem; }
+.booking-success h3 { margin-top: .8rem; color: #203a53; font-family: var(--font-display); font-weight: 800; }
+.booking-success p { color: #728194; font-size: .82rem; }
+.customer-order-progress { display: flex; gap: .3rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.customer-order-progress li { position: relative; display: grid; flex: 1 1 0; justify-items: center; gap: .4rem; color: #96a3ae; text-align: center; }
+.customer-order-progress li::before { position: absolute; z-index: 0; top: .72rem; right: 50%; width: 100%; height: 2px; background: #e2eaf0; content: ''; }
+.customer-order-progress li:first-child::before { display: none; }
+.customer-order-progress li > span { position: relative; z-index: 1; display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 2px solid #dce5eb; border-radius: 50%; color: #8997a3; background: #fff; font-size: .62rem; font-weight: 750; }
+.customer-order-progress li.is-done > span { border-color: #2586bf; color: #fff; background: #2586bf; }
+.customer-order-progress li.is-done::before { background: #2586bf; }
+.customer-order-progress li small { max-width: 6.5rem; font-size: .59rem; line-height: 1.3; }
+.customer-order-progress li.is-current small { color: #203a53; font-weight: 750; }
+.customer-queue-position { color: #8a651f !important; }
+.customer-order-cancelled-note { margin: 1rem 0 0; color: #9c3f3f; font-size: .8rem; }
+@media(max-width:575.98px){.booking-service-grid,.booking-addon-list,.booking-fulfillment-options{grid-template-columns:1fr}.booking-service-card{min-height:0}.customer-order-progress{overflow-x:auto; padding-bottom:.4rem}.customer-order-progress li{min-width:4.8rem}.customer-order-progress li small{font-size:.55rem}}
+
 .customer-machine-section { padding: 1.6rem; border: 1px solid #e1eaf0; border-radius: .9rem; background: #fff; box-shadow: 0 .5rem 1.8rem rgb(20 44 70 / 4%); }
 .customer-machine-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.2rem; }
 .customer-machine-section-heading h2 { margin: 0; color: #142c46; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -.06em; }

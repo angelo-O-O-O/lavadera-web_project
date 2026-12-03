@@ -1,232 +1,97 @@
 const machineGrid = document.querySelector('#customer-machine-grid');
-        const customerCanBook = true;
-        const serviceSelect = document.querySelector('#service');
-        const bookingForm = document.querySelector('#booking-form');
-        const bookingResult = document.querySelector('#booking-result');
-        const scheduledField = document.querySelector('#schedule-field');
-        const scheduledInput = document.querySelector('#scheduled-at');
-        const scheduleHelp = document.querySelector('#schedule-help');
-        const machineUpdate = document.querySelector('#customer-machine-update');
-        const machineMessage = document.querySelector('#customer-machine-message');
-        const bookingMachineId = document.querySelector('#booking-machine-id');
-        const bookingMachineName = document.querySelector('#booking-machine-name');
-        const bookingMachineState = document.querySelector('#booking-machine-state');
-        let bookingModal = null;
-        function sameOriginPath(url) {
-            const parsed = new URL(url, window.location.href);
-            return `${parsed.pathname}${parsed.search}`;
-        }
+const machineUpdate = document.querySelector('#customer-machine-update');
+const machineMessage = document.querySelector('#customer-machine-message');
+const bookingForm = document.querySelector('#booking-form');
+const bookingModalElement = document.querySelector('#serviceBookingModal');
+const bookingResult = document.querySelector('#booking-result');
+const servicesContainer = document.querySelector('#booking-services');
+const addonsContainer = document.querySelector('#booking-addons');
+const queuePreview = document.querySelector('#booking-queue-preview');
+const deliveryAddressField = document.querySelector('#delivery-address-field');
+const deliveryAddress = document.querySelector('#delivery-address');
+const bookingReview = document.querySelector('#booking-review');
+const successMessage = document.querySelector('#booking-success-message');
+const nextButton = document.querySelector('#booking-next');
+const backButton = document.querySelector('#booking-back');
+const submitButton = document.querySelector('#booking-submit');
+const bookingActions = document.querySelector('[data-booking-actions]');
+const bookingSteps = [...document.querySelectorAll('.booking-step')];
+const bookingModal = window.bootstrap.Modal.getOrCreateInstance(bookingModalElement);
 
-        const api = {
-            services: sameOriginPath(machineGrid.dataset.services),
-            machines: sameOriginPath(machineGrid.dataset.url),
-            book: sameOriginPath(machineGrid.dataset.book),
-            bootstrap: sameOriginPath(machineGrid.dataset.bootstrap)
-        };
+function path(url) { const parsed = new URL(url, window.location.href); return `${parsed.pathname}${parsed.search}`; }
+const api = { machines:path(machineGrid.dataset.url), services:path(machineGrid.dataset.services), addons:path(machineGrid.dataset.addons), preview:path(machineGrid.dataset.preview), book:path(machineGrid.dataset.book) };
+let currentStep = 1;
+let services = [];
+let addons = [];
+let selectedServiceId = '';
+let hasMachineUpdate = false;
 
-        fetch(api.services, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
-            .then(response => {
-                if (!response.ok) throw new Error('Services could not be loaded. Please refresh the page.');
-                return response.json();
-            })
-            .then(services => {
-                serviceSelect.replaceChildren();
-                if (!services.length) {
-                    serviceSelect.add(new Option('No services are available yet', ''));
-                    return;
-                }
-                serviceSelect.add(new Option('Choose a service', ''));
-                services.forEach(service => {
-                    serviceSelect.add(new Option(`${service.service_name} — ₱${Number(service.price).toFixed(2)} / ${service.pricing_unit}`, service.service_id));
-                });
-            })
-            .catch(error => {
-                serviceSelect.replaceChildren(new Option('Services are temporarily unavailable', ''));
-                bookingResult.textContent = error.message;
-            });
+function escapeHtml(value) { const node = document.createElement('span'); node.textContent = String(value ?? ''); return node.innerHTML; }
+function machineState(value) {
+    const key = String(value || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
+    const states = {available:['Available','is-available'],'in use':['In use','is-in-use'],occupied:['In use','is-in-use'],running:['In use','is-in-use'],busy:['In use','is-in-use'],maintenance:['Maintenance','is-maintenance'],offline:['Offline','is-offline'],error:['Offline','is-offline']};
+    return states[key] || ['Status unknown','is-unknown'];
+}
+function machinePhoto(picture) {
+    const base=machineGrid.dataset.imageBase;const fallback=new URL('img/machine.png',base);
+    try{const image=new URL(String(picture||'img/machine.png').replace(/^\/+/,''),base);return image.origin===fallback.origin?image.href:fallback.href;}catch{return fallback.href;}
+}
+function renderMachines(machines) {
+    if(!machines.length){machineGrid.innerHTML='<p class="customer-machine-message">No machines have been registered yet.</p>';return;}
+    const fragment=document.createDocumentFragment();
+    machines.forEach(machine=>{const [label,className]=machineState(machine.status);const card=document.createElement('article');card.className='customer-machine-item';const image=document.createElement('img');image.className='customer-machine-picture';image.src=machinePhoto(machine.picture);image.alt='';image.loading='lazy';const details=document.createElement('div');details.className='customer-machine-details';const name=document.createElement('strong');name.textContent=machine.machine_name||`Machine ${machine.machine_id}`;const type=document.createElement('span');type.className='customer-machine-type';type.textContent=machine.machine_type||'Laundry machine';const status=document.createElement('span');status.className=`customer-machine-pill ${className}`;const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');status.append(dot,document.createTextNode(label));details.append(name,type,status);card.append(image,details);fragment.append(card);});
+    machineGrid.replaceChildren(fragment);
+}
+async function refreshMachines(){
+    try{const response=await fetch(api.machines,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error();const machines=await response.json();if(!Array.isArray(machines))throw new Error();renderMachines(machines);hasMachineUpdate=true;machineUpdate.innerHTML=`<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · every 5 sec`;machineMessage.textContent='Availability is set by the shop team.';}
+    catch{if(!hasMachineUpdate)machineMessage.textContent='Unable to refresh machine availability.';else machineMessage.textContent='Could not refresh. Showing the last saved machine status.';}
+    finally{window.setTimeout(refreshMachines,5000);}
+}
 
-        function machineState(value) {
-            const key = String(value || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
-            const states = {
-                available: ['Available', 'is-available', true],
-                idle: ['Available', 'is-available', true],
-                ready: ['Available', 'is-available', true],
-                'in use': ['In use', 'is-in-use', true],
-                occupied: ['In use', 'is-in-use', true],
-                running: ['In use', 'is-in-use', true],
-                busy: ['In use', 'is-in-use', true],
-                maintenance: ['Maintenance', 'is-maintenance', false],
-                offline: ['Offline', 'is-offline', false],
-                error: ['Offline', 'is-offline', false]
-            };
-            return states[key] || ['Status unknown', 'is-unknown', false];
-        }
+function money(value){return `₱${Number(value||0).toFixed(2)}`;}
+function renderServices(){
+    servicesContainer.replaceChildren();
+    if(!services.length){servicesContainer.innerHTML='<p class="text-body-secondary">No services are available right now.</p>';return;}
+    services.forEach(service=>{const button=document.createElement('button');button.type='button';button.className='booking-service-card';button.dataset.serviceId=service.service_id;button.setAttribute('aria-pressed','false');const unit={per_kg:'per kg',per_5kg:'per 5 kg',per_7kg:'per 7 kg'}[service.pricing_unit]||service.pricing_unit;button.innerHTML=`<span class="booking-service-check"><i class="bi bi-check2" aria-hidden="true"></i></span><strong>${escapeHtml(service.service_name)}</strong><span class="booking-service-category">${escapeHtml(service.laundry_category||'Laundry service')}</span><span class="booking-service-description">${escapeHtml(service.description||'')}</span><span class="booking-service-price">${money(service.price)} <small>${escapeHtml(unit)}</small></span>`;button.addEventListener('click',()=>{selectedServiceId=String(service.service_id);servicesContainer.querySelectorAll('.booking-service-card').forEach(card=>{const selected=card.dataset.serviceId===selectedServiceId;card.classList.toggle('is-selected',selected);card.setAttribute('aria-pressed',String(selected));});});servicesContainer.append(button);});
+}
+function renderAddons(){
+    addonsContainer.replaceChildren();
+    if(!addons.length){addonsContainer.innerHTML='<p class="text-body-secondary">No add-ons are available.</p>';return;}
+    addons.forEach(addon=>{const label=document.createElement('label');label.className='booking-addon-card';label.innerHTML=`<input type="checkbox" name="addon_ids[]" value="${Number(addon.addon_id)}"><span><strong>${escapeHtml(addon.addon_name)}</strong><small>${money(addon.price)}</small></span>`;addonsContainer.append(label);});
+}
+function selectedService(){return services.find(service=>String(service.service_id)===selectedServiceId);}
+function selectedAddons(){const ids=new Set([...addonsContainer.querySelectorAll('input:checked')].map(input=>Number(input.value)));return addons.filter(addon=>ids.has(Number(addon.addon_id)));}
+function requirements(service){const name=String(service?.service_name||'').toLowerCase();return {washer:name.includes('wash'),dryer:name.includes('dry'),folding:name.includes('fold')};}
+function setStep(step){currentStep=step;bookingSteps.forEach(section=>{section.hidden=Number(section.dataset.step)!==step;});bookingResult.textContent='';bookingResult.className='booking-result';bookingActions.hidden=step===4;backButton.hidden=step<=1||step===4;nextButton.hidden=step>=3;submitButton.hidden=step!==3;}
+async function loadQueuePreview(){
+    const query=`${api.preview}&service_id=${encodeURIComponent(selectedServiceId)}`;queuePreview.textContent='Checking washer and dryer availability…';
+    try{const response=await fetch(query,{cache:'no-store',headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Availability could not be checked.');
+        queuePreview.innerHTML=data.queue_position?`<strong>You’ll join queue position ${Number(data.queue_position)}.</strong><p>There ${Number(data.queue_ahead)===1?'is 1 booking':'are '+Number(data.queue_ahead)+' bookings'} ahead of yours before your laundry starts. Your place is recalculated when a booking is assigned.</p>`:`<strong>Machines are currently available for this service.</strong><p>${escapeHtml(data.requirements_label)} will be reserved when you place the booking. Your booking will remain pending until staff weighs your laundry.</p>`;
+    }catch{queuePreview.innerHTML='<strong>We’ll check the queue when you place your booking.</strong><p>Your booking will remain pending until staff weighs your laundry and confirms the price.</p>';}
+}
+function updateReview(){const service=selectedService();const chosen=selectedAddons();const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';bookingReview.innerHTML=`<p><strong>Service:</strong> ${escapeHtml(service?.service_name||'')}</p>${chosen.length?`<p><strong>Add-ons:</strong> ${chosen.map(item=>escapeHtml(item.addon_name)).join(', ')}</p>`:''}<p><strong>Fulfillment:</strong> ${method==='Delivery'?'Delivery':'Pickup'}</p>${method==='Delivery'?`<p><strong>Address:</strong> ${escapeHtml(deliveryAddress.value.trim())}</p>`:''}<p class="booking-review-note">Laundry weight and final amount will be confirmed onsite.</p>`;}
 
-        function machinePhoto(picture) {
-            const base = machineGrid.dataset.imageBase;
-            const fallback = new URL('img/machine.png', base);
-            try {
-                const image = new URL(String(picture || 'img/machine.png').replace(/^\/+/, ''), base);
-                return image.origin === fallback.origin ? image.href : fallback.href;
-            } catch {
-                return fallback.href;
-            }
-        }
+async function loadCatalog(){
+    try{const [serviceResponse,addonResponse]=await Promise.all([fetch(api.services,{headers:{Accept:'application/json'}}),fetch(api.addons,{headers:{Accept:'application/json'}})]);if(!serviceResponse.ok||!addonResponse.ok)throw new Error();services=await serviceResponse.json();addons=await addonResponse.json();if(!Array.isArray(services)||!Array.isArray(addons))throw new Error();renderServices();renderAddons();}
+    catch{servicesContainer.innerHTML='<p class="text-danger">Services could not be loaded. Close and reopen this window to try again.</p>';addonsContainer.innerHTML='<p class="text-body-secondary">Add-ons could not be loaded.</p>';}
+}
 
-        function setScheduleMode(isInUse) {
-            scheduledField.hidden = !isInUse;
-            scheduledInput.required = isInUse;
-            scheduleHelp.textContent = isInUse
-                ? 'This machine is in use. Choose a time in the future. Your request will stay pending until the machine is available.'
-                : 'Leave blank to request service as soon as possible.';
-            if (!isInUse) scheduledInput.value = '';
-        }
+nextButton.addEventListener('click',async()=>{
+    if(currentStep===1){if(!selectedServiceId){bookingResult.textContent='Choose a service to continue.';bookingResult.classList.add('is-error');return;}await loadQueuePreview();setStep(2);return;}
+    if(currentStep===2){const service=selectedService();const req=requirements(service);const labels=[req.washer?'washer':null,req.dryer?'dryer':null].filter(Boolean);queuePreview.dataset.requirementsLabel=labels.join(' and ')||'machine';updateReview();setStep(3);return;}
+});
+backButton.addEventListener('click',()=>setStep(currentStep-1));
+bookingForm.querySelectorAll('[name="delivery_method"]').forEach(input=>input.addEventListener('change',()=>{const delivery=input.value==='Delivery'&&input.checked;deliveryAddressField.hidden=!delivery;deliveryAddress.required=delivery;updateReview();}));
+deliveryAddress.addEventListener('input',updateReview);
+addonsContainer.addEventListener('change',updateReview);
+bookingForm.addEventListener('submit',async event=>{
+    event.preventDefault();if(currentStep!==3)return;const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';if(method==='Delivery'&&!deliveryAddress.value.trim()){bookingResult.textContent='Enter the delivery address to continue.';bookingResult.classList.add('is-error');deliveryAddress.focus();return;}
+    submitButton.disabled=true;bookingResult.textContent='Placing your pending booking…';
+    try{const data=new FormData();data.set('csrf_token',bookingForm.dataset.csrf);data.set('service_id',selectedServiceId);data.set('delivery_method',method);data.set('delivery_address',method==='Delivery'?deliveryAddress.value.trim():'');[...addonsContainer.querySelectorAll('input:checked')].forEach(input=>data.append('addon_ids[]',input.value));const response=await fetch(api.book,{method:'POST',body:data,credentials:'same-origin',headers:{Accept:'application/json'}});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Your booking could not be placed.');successMessage.textContent=`Tracking number ${result.tracking_no}. ${result.message}`;setStep(4);}
+    catch(error){bookingResult.textContent=error.message||'Your booking could not be placed. Please try again.';bookingResult.classList.add('is-error');}
+    finally{submitButton.disabled=false;}
+});
+bookingModalElement.addEventListener('hidden.bs.modal',()=>{bookingForm.reset();selectedServiceId='';servicesContainer.querySelectorAll('.booking-service-card').forEach(card=>{card.classList.remove('is-selected');card.setAttribute('aria-pressed','false');});deliveryAddressField.hidden=true;deliveryAddress.required=false;setStep(1);});
 
-        function nextLocalTime() {
-            const now = new Date();
-            now.setMinutes(Math.ceil((now.getMinutes() + 1) / 15) * 15, 0, 0);
-            const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-            return local.toISOString().slice(0, 16);
-        }
-
-        const bookingModalElement = document.querySelector('#machineBookingModal');
-        bookingModal = window.bootstrap.Modal.getOrCreateInstance(bookingModalElement);
-        bookingModalElement.addEventListener('show.bs.modal', event => {
-            const trigger = event.relatedTarget;
-            if (!trigger) return;
-            const machine = {
-                machine_id: trigger.dataset.machineId,
-                machine_name: trigger.dataset.machineName,
-                status: trigger.dataset.machineStatus
-            };
-            const [statusLabel, statusClass, canBook] = machineState(machine.status);
-            if (!customerCanBook || !canBook) {
-                event.preventDefault();
-                return;
-            }
-            bookingForm.reset();
-            bookingResult.textContent = '';
-            bookingMachineId.value = machine.machine_id;
-            bookingMachineName.textContent = machine.machine_name || `Machine ${machine.machine_id}`;
-            bookingMachineState.textContent = `Status: ${statusLabel}`;
-            bookingMachineState.className = `booking-machine-state ${statusClass}`;
-            document.querySelector('#machineBookingTitle').textContent = `Book ${machine.machine_name || `Machine ${machine.machine_id}`}`;
-            setScheduleMode(statusClass === 'is-in-use');
-            scheduledInput.min = nextLocalTime();
-        });
-
-        function renderMachines(machines) {
-            if (!machines.length) {
-                machineGrid.innerHTML = '<p class="customer-machine-message">No machines have been registered yet.</p>';
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-            machines.forEach(machine => {
-            const [label, stateClass, statusAllowsBooking] = machineState(machine.status);
-            const canBook = customerCanBook && statusAllowsBooking;
-                const card = document.createElement('article');
-                card.className = 'customer-machine-item';
-                const image = document.createElement('img');
-                image.className = 'customer-machine-picture';
-                image.src = machinePhoto(machine.picture);
-                image.alt = '';
-                image.loading = 'lazy';
-
-                const details = document.createElement('div');
-                details.className = 'customer-machine-details';
-                const name = document.createElement('strong');
-                name.textContent = machine.machine_name || `Machine ${machine.machine_id}`;
-                const type = document.createElement('span');
-                type.className = 'customer-machine-type';
-                type.textContent = machine.machine_type || 'Laundry machine';
-                const status = document.createElement('span');
-                status.className = `customer-machine-pill ${stateClass}`;
-                const dot = document.createElement('i');
-                dot.setAttribute('aria-hidden', 'true');
-                status.append(dot, document.createTextNode(label));
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'customer-machine-book-btn';
-                button.disabled = !canBook;
-                button.dataset.bsToggle = 'modal';
-                button.dataset.bsTarget = '#machineBookingModal';
-                button.dataset.machineId = machine.machine_id;
-                button.dataset.machineName = machine.machine_name || `Machine ${machine.machine_id}`;
-                button.dataset.machineStatus = machine.status || '';
-                button.textContent = !customerCanBook
-                    ? 'Customer sign-in required'
-                    : stateClass === 'is-in-use'
-                    ? 'Book for later'
-                    : (canBook ? 'Book this machine' : (stateClass === 'is-maintenance' ? 'Under maintenance' : 'Unavailable'));
-                button.setAttribute('aria-label', canBook
-                    ? `${button.textContent}: ${name.textContent}`
-                    : (!customerCanBook ? `${name.textContent}: customer sign-in required to book` : `${name.textContent} is ${label.toLowerCase()}`));
-                details.append(name, type, status);
-                details.append(button);
-                card.append(image, details);
-                fragment.append(card);
-            });
-            machineGrid.replaceChildren(fragment);
-        }
-
-        let hasMachineUpdate = false;
-        async function refreshCustomerMachines() {
-            try {
-                const response = await fetch(api.machines, { cache: 'no-store', headers: { Accept: 'application/json' } });
-                if (!response.ok) throw new Error('Machine status could not be loaded.');
-                const machines = await response.json();
-                if (!Array.isArray(machines)) throw new Error('Machine status response was invalid.');
-                renderMachines(machines);
-                hasMachineUpdate = true;
-                machineUpdate.innerHTML = `<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · every 5 sec`;
-                machineMessage.textContent = 'Availability is set by the shop team.';
-            } catch {
-                if (!hasMachineUpdate) machineGrid.innerHTML = '<p class="customer-machine-message">Machine availability is temporarily unavailable.</p>';
-                machineMessage.textContent = hasMachineUpdate
-                    ? 'Could not refresh. Showing the last successful machine status.'
-                    : 'Unable to connect to machine status.';
-            } finally {
-                window.setTimeout(refreshCustomerMachines, 5000);
-            }
-        }
-        const initialMachines = JSON.parse(document.querySelector('#initial-machine-data').textContent || '[]');
-        renderMachines(initialMachines);
-        hasMachineUpdate = initialMachines.length > 0;
-        machineUpdate.textContent = 'Showing latest saved status';
-        refreshCustomerMachines();
-
-        bookingForm.addEventListener('submit', async event => {
-            event.preventDefault();
-            const submitButton = bookingForm.querySelector('button[type="submit"]');
-            submitButton.disabled = true;
-            bookingResult.textContent = 'Submitting your booking request…';
-            try {
-                const response = await fetch(api.book, {
-                    method: 'POST',
-                    body: new FormData(bookingForm),
-                    credentials: 'same-origin',
-                    headers: { Accept: 'application/json' }
-                });
-                const result = await response.json();
-                if (result.code === 'schedule_required') {
-                    setScheduleMode(true);
-                    scheduledInput.min = nextLocalTime();
-                    scheduledInput.focus();
-                }
-                bookingResult.textContent = result.success
-                    ? `${result.message} Tracking number: ${result.tracking_no}.`
-                    : (result.message || 'Your booking could not be submitted.');
-                bookingResult.classList.toggle('is-success', Boolean(result.success));
-                bookingResult.classList.toggle('is-error', !result.success);
-                if (result.success) {
-                    bookingForm.reset();
-                    window.setTimeout(() => bookingModal.hide(), 1800);
-                }
-            } catch {
-                bookingResult.textContent = 'Your booking could not be submitted. Please try again.';
-                bookingResult.classList.add('is-error');
-            } finally {
-                submitButton.disabled = false;
-            }
-        });
+loadCatalog();
+refreshMachines();
