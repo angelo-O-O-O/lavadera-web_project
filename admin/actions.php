@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
-require_once __DIR__ . '/../client/includes/order_workflow.php';
+require_once __DIR__ . '/includes/order_workflow.php';
 if (($_GET['action'] ?? '') === 'machine-statuses' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     admin_require_login();
     header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store, no-cache, must-revalidate');
