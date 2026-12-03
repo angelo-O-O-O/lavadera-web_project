@@ -10,7 +10,7 @@ This folder contains separate customer and admin portals that use PHP sessions, 
 4. Run `client/config/lavadera_notifications.sql` to enable customer notification preferences and order status notifications.
 5. Run `database/laundry_booking_workflow.sql` once to enable service-first booking, machine queues, add-ons, pickup/delivery details, onsite weighing, and processing notifications.
 6. By default, the app connects to MySQL at `127.0.0.1:3306` as `root` with an empty password. Set `LAVADERA_DB_HOST`, `LAVADERA_DB_PORT`, `LAVADERA_DB_NAME`, `LAVADERA_DB_USER`, and `LAVADERA_DB_PASSWORD` in the PHP/Apache environment to override these settings. Set `SENSOR_API_KEY` to enable authenticated ESP32 telemetry.
-7. Open `/lavadera3.0/client/` or `/lavadera3.0/admin/` to see the public landing page. Customer sign-in and registration are available at `/lavadera3.0/client/login.php` and `/lavadera3.0/client/signup.php`; admin sign-in is at `/lavadera3.0/admin/login.php`.
+7. Open `/lavadera3.0/client/` for the public landing page. Customer sign-in and registration are available at `/lavadera3.0/client/login.php` and `/lavadera3.0/client/signup.php`. The admin portal opens at `/lavadera3.0/admin/` and redirects directly to `/lavadera3.0/admin/login.php`.
 
 The SQL files are kept in `client/config` and `admin/config` to match the existing folder layout. The client database files are the canonical copies. The admin and client DB configuration read the same connection settings and database.
 

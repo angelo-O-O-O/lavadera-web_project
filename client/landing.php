@@ -2,20 +2,18 @@
 declare(strict_types=1);
 
 $landingScript = $_SERVER['SCRIPT_NAME'] ?? '/client/index.php';
-$landingPortal = basename(dirname($landingScript)) === 'admin' ? 'admin' : 'client';
-require_once __DIR__ . '/' . $landingPortal . '/includes/auth.php';
+$landingPortal = 'client';
+require_once __DIR__ . '/includes/auth.php';
 
 $landingPortalBase = rtrim(dirname($landingScript), '/\\');
 $landingProjectBase = rtrim(dirname($landingPortalBase), '/\\');
-$landingClientUrl = static fn(string $path): string => $landingProjectBase . '/client/' . ltrim($path, '/');
+$landingClientUrl = static fn(string $path): string => $landingPortalBase . '/' . ltrim($path, '/');
 $landingAdminUrl = static fn(string $path): string => $landingProjectBase . '/admin/' . ltrim($path, '/');
 $landingAsset = static fn(string $path = ''): string => $landingClientUrl($path);
 $landingHomeUrl = $landingPortalBase . '/index.php';
 $landingLoginUrl = $landingPortalBase . '/login.php';
 $landingSignupUrl = $landingClientUrl('signup.php');
-$landingAccountUrl = $landingPortal === 'admin'
-    ? $landingAdminUrl('app.php?page=dashboard')
-    : $landingClientUrl('pages/machines.php');
+$landingAccountUrl = $landingClientUrl('pages/machines.php');
 $landingApiUrl = $landingClientUrl('api.php?action=');
 $landingIsSignedIn = $landingPortal === 'admin'
     ? !empty($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'admin'
@@ -47,4 +45,4 @@ $landingSiteUrl = static function (string $path = '') use (
 };
 
 $isAdmin = $landingPortal === 'admin' && $landingIsSignedIn;
-include __DIR__ . '/client/includes/landing.php';
+include __DIR__ . '/includes/landing.php';

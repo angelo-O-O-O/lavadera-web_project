@@ -23,7 +23,16 @@ function admin_url(string $path = ''): string {
     if (isset($actions[$path])) return $base . '/actions.php?action=' . $actions[$path];
     return $base . '/app.php?page=' . rawurlencode($path);
 }
-function admin_base_url(string $path = ''): string { $base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/app.php'), '/\\'); return $base . '/' . ltrim($path, '/'); }
+function admin_base_url(string $path = ''): string {
+    $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/app.php'));
+    if (basename($scriptDirectory) === 'includes') $scriptDirectory = dirname($scriptDirectory);
+    $base = rtrim($scriptDirectory, '/');
+    return $base . '/' . ltrim($path, '/');
+}
+function admin_client_home_url(): string {
+    $clientUrl = trim((string)(getenv('LAVADERA_CLIENT_URL') ?: 'https://lavadera.page.gd/'));
+    return rtrim($clientUrl, '/') . '/';
+}
 function admin_flash(string $key): ?string { if (!array_key_exists($key, $_SESSION)) return null; $value = $_SESSION[$key]; unset($_SESSION[$key]); return is_string($value) ? $value : null; }
 function session(): object { return new class { public function getFlashdata(string $key): ?string { return admin_flash($key); } }; }
 function csrf_field(): string { return admin_csrf(); }
