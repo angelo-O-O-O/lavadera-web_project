@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__.'/../includes/auth.php'; client_require_customer();
 $name=(string)($_SESSION['full_name']??'Customer');$canBook=true;$machines=[];
-try{$machines=client_db()->query("SELECT machine_id,machine_name,machine_type,status,picture,cycle_started_at,cycle_finished_at,estimated_cycle_minutes,CASE WHEN machine_id=1 AND sensor_last_seen_at>=DATE_SUB(CURRENT_TIMESTAMP,INTERVAL 45 SECOND) THEN 'Online' WHEN machine_id=1 THEN 'Offline' ELSE NULL END sensor_connection FROM washing_machines ORDER BY machine_id")->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Machine page failed: '.$e->getMessage());}
+try{$machines=client_db()->query('SELECT machine_id,machine_name,machine_type,status,picture FROM washing_machines ORDER BY machine_id')->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Machine page failed: '.$e->getMessage());}
 ?>
 <!doctype html>
 <html lang="en">
@@ -25,7 +25,7 @@ try{$machines=client_db()->query("SELECT machine_id,machine_name,machine_type,st
             <div>
                 <p class="account-kicker home-eyebrow"><?= $canBook ? 'YOUR LAVADERA ACCOUNT' : 'CLIENT VIEW PREVIEW' ?></p>
                 <h1>Welcome back, <?= esc($name) ?>.</h1>
-                <p><?= $canBook ? 'Choose a machine to book a service. If it’s in use, request a preferred start time and your booking will remain pending until it’s available.' : 'Preview the machine status clients see. Sign in with a customer account to make bookings.' ?></p>
+                <p><?= $canBook ? 'Choose a machine to book a service. Availability is based on the latest update from the shop team. If it’s in use, request a preferred start time and your booking will remain pending until it’s available.' : 'Preview the machine availability clients see. Sign in with a customer account to make bookings.' ?></p>
             </div>
             <?php if ($canBook): ?><a class="customer-welcome-link home-btn-primary" href="<?= site_url('account/orders') ?>">View order history <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><?php endif ?>
         </section>
@@ -35,7 +35,7 @@ try{$machines=client_db()->query("SELECT machine_id,machine_name,machine_type,st
                 <div>
                     <p class="account-kicker home-eyebrow">SHOP STATUS</p>
                     <h2 id="machines-title">Choose a machine</h2>
-                    <p>Machine availability refreshes every five seconds.</p>
+                    <p>Availability reflects the latest status set by the shop team and refreshes every five seconds.</p>
                 </div>
                 <span id="customer-machine-update" class="customer-machine-updated"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Checking status…</span>
             </div>
@@ -66,24 +66,13 @@ try{$machines=client_db()->query("SELECT machine_id,machine_name,machine_type,st
                                 <strong><?= esc($machine['machine_name'] ?: 'Machine '.($machine['machine_id'] ?? '')) ?></strong>
                                 <span class="customer-machine-type"><?= esc($machine['machine_type'] ?: 'Laundry machine') ?></span>
                                 <span class="customer-machine-pill <?= esc($machineStatusClass) ?>"><i aria-hidden="true"></i><?= esc($machineStatusLabel) ?></span>
-                                <?php if (!empty($machine['sensor_connection'])): ?>
-                                    <span class="customer-machine-connection is-<?= esc(strtolower((string)$machine['sensor_connection'])) ?>">Sensor <?= esc($machine['sensor_connection']) ?></span>
-                                <?php endif ?>
-                                <?php if ($machineStatusClass === 'is-in-use'): ?>
-                                    <span class="customer-machine-estimate">
-                                        <?php if (!empty($machine['cycle_finished_at'])): ?>Cycle finished · staff confirmation pending
-                                        <?php elseif (empty($machine['cycle_started_at']) || empty($machine['estimated_cycle_minutes'])): ?>Estimated availability: time not set
-                                        <?php else: ?>Cycle in progress
-                                        <?php endif ?>
-                                    </span>
-                                <?php endif ?>
                                 <button class="customer-machine-book-btn" type="button" data-bs-toggle="modal" data-bs-target="#machineBookingModal" data-machine-id="<?= (int)$machine['machine_id'] ?>" data-machine-name="<?= esc($machine['machine_name'] ?? '') ?>" data-machine-status="<?= esc($machine['status'] ?? '') ?>" <?= $machineStatusClass !== 'is-available' ? 'disabled' : '' ?>><?= $machineStatusClass === 'is-available' ? 'Book this machine' : 'Unavailable' ?></button>
                             </div>
                         </article>
                     <?php endforeach ?>
                 <?php endif ?>
             </div>
-            <p id="customer-machine-message" class="customer-machine-footnote" role="status" aria-live="polite">Status is read from the shop database.</p>
+            <p id="customer-machine-message" class="customer-machine-footnote" role="status" aria-live="polite">Availability is set by the shop team.</p>
         </section>
 
         <?php if ($canBook): ?><section class="customer-bottom-note">

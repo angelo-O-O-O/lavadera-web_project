@@ -130,7 +130,7 @@ const machineGrid = document.querySelector('#machine-availability-grid');
 const availabilityCount = document.querySelector('#availability-count');
 const availabilityUpdated = document.querySelector('#availability-updated');
 const availabilityMessage = document.querySelector('#availability-message');
-let hasMachineSnapshot = false;
+let hasMachineSnapshot = Boolean(machineGrid && machineGrid.dataset.hasSnapshot === 'true');
 
 function machineStatus(status) {
     const normalized = String(status || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
@@ -158,16 +158,6 @@ function machinePictureUrl(picture) {
     } catch (error) {
         return fallback.href;
     }
-}
-
-function machineEstimate(machine) {
-    if (machine.cycle_finished_at) return 'Cycle finished · staff confirmation pending';
-    if (!machine.cycle_started_at || !Number(machine.estimated_cycle_minutes)) return 'Estimated availability: time not set';
-    const startedAt = new Date(String(machine.cycle_started_at).replace(' ', 'T'));
-    if (Number.isNaN(startedAt.getTime())) return 'Estimated availability: time unavailable';
-    const finishAt = new Date(startedAt.getTime() + Number(machine.estimated_cycle_minutes) * 60000);
-    if (finishAt.getTime() <= Date.now()) return `Estimated finish passed · about ${Number(machine.estimated_cycle_minutes)} min cycle`;
-    return `Estimated cycle finish around ${finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · staff confirms availability`;
 }
 
 function renderMachines(machines) {
@@ -206,18 +196,6 @@ function renderMachines(machines) {
         type.className = 'availability-type';
         type.textContent = machine.machine_type || 'Laundry machine';
         copy.append(unit, name, type);
-        if (machine.sensor_connection) {
-            const connection = document.createElement('p');
-            connection.className = `availability-sensor-connection is-${String(machine.sensor_connection).toLowerCase()}`;
-            connection.textContent = `Sensor ${machine.sensor_connection}`;
-            copy.append(connection);
-        }
-        if (state.className === 'is-in-use') {
-            const estimate = document.createElement('p');
-            estimate.className = 'availability-estimate';
-            estimate.textContent = machineEstimate(machine);
-            copy.append(estimate);
-        }
         card.append(pictureWrap, copy);
         fragment.append(card);
     });
@@ -242,7 +220,7 @@ async function refreshMachineAvailability() {
         renderMachines(machines);
         hasMachineSnapshot = true;
         availabilityUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
-        availabilityMessage.textContent = 'Machine statuses refresh from the database every five seconds.';
+        availabilityMessage.textContent = 'Availability reflects the latest status set by the shop team.';
         availabilityMessage.classList.remove('is-error');
     } catch (error) {
         if (!hasMachineSnapshot) {

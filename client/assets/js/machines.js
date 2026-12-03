@@ -73,16 +73,6 @@ const machineGrid = document.querySelector('#customer-machine-grid');
             }
         }
 
-        function machineEstimate(machine) {
-            if (machine.cycle_finished_at) return 'Cycle finished · staff confirmation pending';
-            if (!machine.cycle_started_at || !Number(machine.estimated_cycle_minutes)) return 'Estimated availability: time not set';
-            const start = new Date(String(machine.cycle_started_at).replace(' ', 'T'));
-            if (Number.isNaN(start.getTime())) return 'Estimated availability: time unavailable';
-            const finish = new Date(start.getTime() + Number(machine.estimated_cycle_minutes) * 60000);
-            if (finish <= new Date()) return 'Estimated finish passed · staff confirmation pending';
-            return `Estimated cycle finish around ${finish.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · staff confirms availability`;
-        }
-
         function setScheduleMode(isInUse) {
             scheduledField.hidden = !isInUse;
             scheduledInput.required = isInUse;
@@ -173,18 +163,6 @@ const machineGrid = document.querySelector('#customer-machine-grid');
                     ? `${button.textContent}: ${name.textContent}`
                     : (!customerCanBook ? `${name.textContent}: customer sign-in required to book` : `${name.textContent} is ${label.toLowerCase()}`));
                 details.append(name, type, status);
-                if (machine.sensor_connection) {
-                    const connection = document.createElement('span');
-                    connection.className = `customer-machine-connection is-${String(machine.sensor_connection).toLowerCase()}`;
-                    connection.textContent = `Sensor ${machine.sensor_connection}`;
-                    details.append(connection);
-                }
-                if (stateClass === 'is-in-use') {
-                    const estimate = document.createElement('span');
-                    estimate.className = 'customer-machine-estimate';
-                    estimate.textContent = machineEstimate(machine);
-                    details.append(estimate);
-                }
                 details.append(button);
                 card.append(image, details);
                 fragment.append(card);
@@ -202,7 +180,7 @@ const machineGrid = document.querySelector('#customer-machine-grid');
                 renderMachines(machines);
                 hasMachineUpdate = true;
                 machineUpdate.innerHTML = `<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · every 5 sec`;
-                machineMessage.textContent = 'Status is read from the shop database.';
+                machineMessage.textContent = 'Availability is set by the shop team.';
             } catch {
                 if (!hasMachineUpdate) machineGrid.innerHTML = '<p class="customer-machine-message">Machine availability is temporarily unavailable.</p>';
                 machineMessage.textContent = hasMachineUpdate

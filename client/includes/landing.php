@@ -1,3 +1,9 @@
+<?php
+$landingMachines=[];
+try{$landingMachines=client_db()->query('SELECT machine_id,machine_name,machine_type,status,picture FROM washing_machines ORDER BY machine_id')->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Landing machine availability failed: '.$e->getMessage());}
+$landingAvailableCount=0;
+foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(['_','-'],' ',trim((string)($landingMachine['status']??'')))),['available','idle','ready'],true))$landingAvailableCount++;}
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -50,12 +56,23 @@
             </div>
             <div class="availability-readout">
                 <span class="availability-refresh-label"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Auto-refreshes every 5 seconds</span>
-                <strong id="availability-count">Loading machines…</strong>
-                <span id="availability-updated">Waiting for the first update</span>
+                <strong id="availability-count"><?= count($landingMachines) ? (int)$landingAvailableCount.' of '.count($landingMachines).' available' : 'Loading machines…' ?></strong>
+                <span id="availability-updated"><?= count($landingMachines) ? 'Showing latest saved status' : 'Waiting for the first update' ?></span>
             </div>
         </div>
-        <div id="machine-availability-grid" class="availability-grid" data-url="<?= site_url('api/machines') ?>" data-image-base="<?= base_url() ?>" aria-live="off">
-            <p class="availability-empty">Loading machine status…</p>
+        <div id="machine-availability-grid" class="availability-grid" data-url="<?= site_url('api/machines') ?>" data-image-base="<?= base_url() ?>" data-has-snapshot="<?= $landingMachines ? 'true' : 'false' ?>" aria-live="off">
+            <?php if(!$landingMachines): ?>
+                <p class="availability-empty">Loading machine status…</p>
+            <?php else: foreach($landingMachines as $machine):
+                $statusKey=strtolower(str_replace(['_','-'],' ',trim((string)($machine['status']??''))));
+                [$statusLabel,$statusClass]=match($statusKey){'available','idle','ready'=>['Available','is-available'],'in use','occupied','running','busy'=>['In use','is-in-use'],'maintenance'=>['Maintenance','is-maintenance'],'offline','error'=>['Offline','is-offline'],default=>['Status unknown','is-unknown']};
+                $machineId=(string)($machine['machine_id']??'');
+            ?>
+                <article class="availability-card">
+                    <div class="availability-picture-wrap"><img class="availability-picture" src="<?= client_e(base_url('img/machine.png')) ?>" alt="" loading="lazy"><span class="availability-status <?= client_e($statusClass) ?>"><i aria-hidden="true"></i><?= client_e($statusLabel) ?></span></div>
+                    <div class="availability-card-copy"><p class="availability-unit">MACHINE <?= client_e(str_pad($machineId,2,'0',STR_PAD_LEFT)) ?></p><h3><?= client_e($machine['machine_name']?:'Machine '.$machineId) ?></h3><p class="availability-type"><?= client_e($machine['machine_type']?:'Laundry machine') ?></p></div>
+                </article>
+            <?php endforeach; endif ?>
         </div>
         <p id="availability-message" class="availability-preview-note" role="status" aria-live="polite">Status shown here comes from the machine records in the database.</p>
     </div>
