@@ -123,6 +123,13 @@ body.admin-page a { color: inherit; }
 .admin-table tbody tr:last-child td { border-bottom: 0; }
 .tracking-cell { color: var(--accent) !important; font-weight: 750; }
 .status-pill { display: inline-flex; padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--accent-soft); color: var(--ink); font-size: .78rem; font-weight: 750; white-space: nowrap; }
+.status-pill.is-pending { border-color: #efd9a4; background: #fff4d9; color: #8a5b06; }
+.status-pill.is-confirmed { border-color: #b8dfc5; background: #e7f7ed; color: #237044; }
+.status-pill.is-processing { border-color: #b9d8f0; background: #e8f4ff; color: #226391; }
+.status-pill.is-ready { border-color: #c9c3f3; background: #f0edff; color: #5547a4; }
+.status-pill.is-completed { border-color: #b8dfc5; background: #e7f7ed; color: #237044; }
+.status-pill.is-cancelled { border-color: #efc2c5; background: #fff0f0; color: #a3343a; }
+.status-pill.is-unknown { border-color: var(--line); background: var(--surface); color: var(--muted); }
 .empty-row { padding: 48px 16px !important; color: var(--muted) !important; text-align: center; }
 .orders-empty-cell { padding: 0 !important; }
 .orders-empty-state { display: flex; min-height: 290px; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: var(--muted); text-align: center; }
@@ -140,6 +147,7 @@ body.admin-page a { color: inherit; }
 .empty-card p { margin: 0; color: var(--muted); }
 .empty-symbol { color: var(--accent); font-size: 1.8rem; }
 .admin-alert { display: flex; align-items: center; gap: 11px; border-radius: 14px; }
+.admin-alert .btn-close { margin-left: auto; flex: 0 0 auto; }
 .alert-icon { display: inline-grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; color: inherit; font-size: 1.2rem; font-weight: 900; }
 :root[data-theme="dark"] .admin-alert { border-color: #704252; background: #4a2933; color: #ffc5cd; }
 
@@ -201,11 +209,24 @@ body.admin-page a { color: inherit; }
 .service-actions form { margin: 0; }
 .service-action, .service-icon-action { display: inline-flex; width: 39px; min-height: 38px; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 99px; background: var(--surface-raised); box-shadow: var(--raised-small); color: var(--accent); font-size: .85rem; font-weight: 700; white-space: nowrap; }
 .service-action { width: auto; padding: 0 14px; }
+.service-action svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.service-action.delete-service { gap: 7px; border-color: #ef5960; color: #e0444b; }
 .service-icon-action { border-color: var(--muted); color: var(--muted); font-size: 1rem; }
 .service-icon-action.delete-service { border-color: #ef5960; color: #e0444b; }
 .service-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .service-active-check { display: flex !important; grid-template-columns: none !important; align-items: center; gap: 9px !important; }
 .service-active-check input { accent-color: var(--accent); }
+.addon-section-toolbar { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 24px; width: 100%; margin: 30px 0 16px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-raised); box-shadow: var(--raised-small); }
+.addon-toolbar-copy { flex: 1 1 auto; }
+.addon-section-toolbar .eyebrow { margin: 0 0 5px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+.addon-section-toolbar h2 { margin: 0; color: var(--ink); font-size: 1.2rem; font-weight: 760; }
+.addon-section-toolbar p:last-child { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
+.addon-table-card { padding: 0 20px; }
+.addon-table-card .services-table { min-width: 900px; }
+.addon-table-card .services-table th:first-child, .addon-table-card .services-table td:first-child { width: 38%; }
+.addon-table-card .services-table th:nth-child(2), .addon-table-card .services-table td:nth-child(2) { width: 18%; }
+.addon-table-card .services-table th:nth-child(3), .addon-table-card .services-table td:nth-child(3) { width: 20%; }
+.addon-table-card .services-table th:last-child, .addon-table-card .services-table td:last-child { width: 24%; }
 .service-edit-dialog { width: min(560px, calc(100% - 28px)); }
 .service-edit-dialog .form-control, .service-edit-dialog .form-select { min-height: 42px; border-color: var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); }
 .service-edit-dialog .form-control:focus, .service-edit-dialog .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -306,6 +327,7 @@ body.admin-page a { color: inherit; }
     .customer-table .customer-name-cell { align-items: flex-start; flex-direction: column; }
     .customer-table .customer-actions { flex-direction: column; align-items: stretch; }
     .services-table .service-actions { flex-direction: column; align-items: flex-start; }
+    .addon-section-toolbar { align-items: flex-start; }
 }
 
 /* Machine management and financial reports pages. */
@@ -322,6 +344,9 @@ body.admin-page a { color: inherit; }
 .machine-card-copy h2 { margin: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 1rem; font-weight: 750; }
 .machine-card-copy p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
 .machine-status-select { max-width: 132px; padding: 8px 24px 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: .78rem; }
+.machine-cycle-controls { margin: 0; }
+.machine-cycle-test-button { min-height: 36px; padding: 0 13px; border: 1px solid #25804a; border-radius: 9px; color: #fff; background: #25804a; font-size: .76rem; font-weight: 750; }
+.machine-cycle-test-button.is-end { border-color: #c6474d; background: #c6474d; }
 .machine-sensor-connection { margin: 0; color: var(--muted); font-size: .72rem; }
 .machine-sensor-connection.is-online { color: #287856; }
 .machine-sensor-connection.is-offline { color: #a34646; font-weight: 700; }
@@ -380,6 +405,8 @@ body.admin-page a { color: inherit; }
     .popular-services-card, .report-chart-card { min-height: 360px; }
 }
 @media (max-width: 600px) {
+    .addon-section-toolbar { flex-direction: column !important; align-items: stretch !important; padding: 18px; }
+    .addon-section-toolbar .add-service-button { width: 100%; justify-content: center; }
     .machine-empty-state { min-height: 220px; align-items: flex-start; flex-direction: column; gap: 15px; padding: 24px; }
     .machine-dialog .customer-edit-form { padding: 24px 20px; }
     .machine-dialog .form-control, .machine-dialog .form-select { min-height: 56px; }

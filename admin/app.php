@@ -15,7 +15,7 @@ try {
         $data['orders'] = $db->query($sql)->fetch_all(MYSQLI_ASSOC);
     }
     if ($section === 'orders') {
-        $sql = "SELECT o.order_id,o.tracking_no,o.weight_load,o.total_price,o.order_status,o.created_at,o.delivery_method,o.delivery_address,o.washer_machine_id,o.dryer_machine_id,o.needs_washer,o.needs_dryer,o.needs_folding,o.queue_lane,o.queue_position,o.confirmed_at,u.full_name,s.service_name,s.pricing_unit,COALESCE(oa.addon_names,'') addon_names,wm.machine_name washer_name,dm.machine_name dryer_name FROM laundry_orders o LEFT JOIN users u ON u.user_id=o.user_id LEFT JOIN services s ON s.service_id=o.service_id LEFT JOIN (SELECT order_id,GROUP_CONCAT(addon_name ORDER BY addon_name SEPARATOR ', ') addon_names FROM laundry_order_addons GROUP BY order_id) oa ON oa.order_id=o.order_id LEFT JOIN washing_machines wm ON wm.machine_id=o.washer_machine_id LEFT JOIN washing_machines dm ON dm.machine_id=o.dryer_machine_id ORDER BY o.created_at DESC";
+        $sql = "SELECT o.order_id,o.tracking_no,o.weight_load,o.total_price,o.order_status,o.created_at,o.delivery_method,o.delivery_address,o.washer_machine_id,o.dryer_machine_id,o.needs_washer,o.needs_dryer,o.needs_folding,o.queue_lane,o.queue_position,o.confirmed_at,u.full_name,s.service_name,s.price service_price,s.pricing_unit,COALESCE(oa.addon_names,'') addon_names,COALESCE(oa.addon_total,0) addon_total,wm.machine_name washer_name,dm.machine_name dryer_name FROM laundry_orders o LEFT JOIN users u ON u.user_id=o.user_id LEFT JOIN services s ON s.service_id=o.service_id LEFT JOIN (SELECT order_id,GROUP_CONCAT(addon_name ORDER BY addon_name SEPARATOR ', ') addon_names,SUM(price) addon_total FROM laundry_order_addons GROUP BY order_id) oa ON oa.order_id=o.order_id LEFT JOIN washing_machines wm ON wm.machine_id=o.washer_machine_id LEFT JOIN washing_machines dm ON dm.machine_id=o.dryer_machine_id ORDER BY o.created_at DESC";
         $data['orders'] = $db->query($sql)->fetch_all(MYSQLI_ASSOC);
     }
     if ($section === 'dashboard') {
@@ -30,7 +30,12 @@ try {
         $data['salesLabels']=$labels;$data['salesValues']=array_fill(0,$count,0.0);$stmt=$db->prepare("SELECT $expr bucket,SUM(total_price) revenue FROM laundry_orders WHERE order_status<>'Cancelled' AND created_at>=? AND created_at<? GROUP BY bucket");$stmt->bind_param('ss',$start,$end);$stmt->execute();foreach($stmt->get_result() as $r){$i=(int)$r['bucket']-$offset;if(isset($data['salesValues'][$i]))$data['salesValues'][$i]=(float)$r['revenue'];}$stmt->close();
     }
     if ($section === 'machines') $data['rows']=$db->query('SELECT machine_id,machine_name,machine_type,status,cycle_finished_at,estimated_cycle_minutes FROM washing_machines ORDER BY machine_id')->fetch_all(MYSQLI_ASSOC);
-    if ($section === 'services') $data['rows']=$db->query('SELECT service_id,service_name,laundry_category,price,pricing_unit,description,is_active FROM services ORDER BY service_id DESC')->fetch_all(MYSQLI_ASSOC);
+    if ($section === 'services') {
+        $column=$db->query("SHOW COLUMNS FROM services LIKE 'estimated_time_minutes'");
+        if ($column->num_rows===0) $db->query('ALTER TABLE services ADD COLUMN estimated_time_minutes SMALLINT UNSIGNED DEFAULT NULL');
+        $data['rows']=$db->query('SELECT service_id,service_name,laundry_category,price,pricing_unit,description,is_active,estimated_time_minutes FROM services ORDER BY service_id DESC')->fetch_all(MYSQLI_ASSOC);
+        $data['addons']=$db->query('SELECT addon_id,addon_name,price,is_active FROM service_addons ORDER BY addon_id')->fetch_all(MYSQLI_ASSOC);
+    }
     if ($section === 'customers') {
         $data['rows']=$db->query("SELECT u.user_id,u.full_name,u.email,u.phone,u.created_at,u.is_active,(SELECT COUNT(*) FROM laundry_orders o WHERE o.user_id=u.user_id) total_orders,(SELECT COALESCE(SUM(o.total_price),0) FROM laundry_orders o WHERE o.user_id=u.user_id AND o.order_status<>'Cancelled') total_spent FROM users u WHERE u.role='customer' ORDER BY u.created_at DESC")->fetch_all(MYSQLI_ASSOC);
         $data['totalCustomers']=count($data['rows']); $data['activeCustomers']=count(array_filter($data['rows'],fn($r)=>(int)$r['is_active']===1));
@@ -40,7 +45,6 @@ try {
         $id=(int)$_SESSION['user_id']; $st=$db->prepare("SELECT full_name,email,phone FROM users WHERE user_id=? AND role='admin'"); $st->bind_param('i',$id); $st->execute(); $data['adminProfile']=$st->get_result()->fetch_assoc() ?: ['full_name'=>'','email'=>'','phone'=>'']; $st->close();
         $db->query("CREATE TABLE IF NOT EXISTS system_settings (setting_key varchar(100) NOT NULL PRIMARY KEY, setting_value text DEFAULT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
         $rs=$db->query('SELECT setting_key,setting_value FROM system_settings'); $data['shopSettings']=[]; foreach($rs as $r) $data['shopSettings'][$r['setting_key']]=$r['setting_value'];
-        $data['rows']=$db->query('SELECT addon_id,addon_name,price,is_active FROM service_addons ORDER BY addon_id')->fetch_all(MYSQLI_ASSOC);
     }
     if ($section === 'reports') {
         $period=(string)($_GET['period']??'monthly'); if(!in_array($period,['weekly','monthly','yearly'],true))$period='monthly'; $data['salesPeriod']=$period;

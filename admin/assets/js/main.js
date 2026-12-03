@@ -6,6 +6,7 @@
     const reportPeriod = document.querySelector('#reportPeriod');
     const machineDialog = document.querySelector('#machineDialog');
     const serviceDialog = document.querySelector('#serviceDialog');
+    const addonDialog = document.querySelector('#addonDialog');
     const savedTheme = localStorage.getItem('lavadera-admin-theme');
     if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
     const setThemeLabel = () => themeButton.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
@@ -36,6 +37,17 @@
                     const card = [...machineStatusBoard.querySelectorAll('[data-machine-id]')]
                         .find(item => item.dataset.machineId === String(machine.machine_id));
                     const select = card?.querySelector('.machine-status-select');
+                    const cycleTarget = card?.querySelector('[data-cycle-target-status]');
+                    const cycleButton = card?.querySelector('[data-cycle-test-button]');
+                    if (cycleTarget && cycleButton) {
+                        const canTest = machine.status === 'Available' || machine.status === 'In Use';
+                        const starting = machine.status === 'Available';
+                        cycleTarget.value = starting ? 'In Use' : 'Available';
+                        cycleButton.hidden = !canTest;
+                        cycleButton.textContent = starting ? 'Start cycle' : 'End cycle';
+                        cycleButton.classList.toggle('is-start', starting);
+                        cycleButton.classList.toggle('is-end', !starting);
+                    }
                     const cycleAlert = card?.querySelector('.machine-cycle-alert');
                     if (cycleAlert) {
                         const finished = Boolean(machine.cycle_finished_at);
@@ -43,13 +55,14 @@
                         cycleAlert.querySelector('[data-cycle-ack]').disabled = !finished;
                         cycleAlert.classList.toggle('is-finished', finished);
                     }
-                    const connection = card?.querySelector('[data-sensor-connection]');
-                    if (connection) {
-                        const sensorState = machine.sensor_connection;
-                        connection.textContent = sensorState ? `Sensor: ${sensorState}` : 'Sensor: not connected to this machine';
-                        connection.classList.toggle('is-online', sensorState === 'Online');
-                        connection.classList.toggle('is-offline', sensorState === 'Offline');
-                    }
+                    // Temporarily disabled until IoT sensors are connected.
+                    // const connection = card?.querySelector('[data-sensor-connection]');
+                    // if (connection) {
+                    //     const sensorState = machine.sensor_connection;
+                    //     connection.textContent = sensorState ? `Sensor: ${sensorState}` : 'Sensor: not connected to this machine';
+                    //     connection.classList.toggle('is-online', sensorState === 'Online');
+                    //     connection.classList.toggle('is-offline', sensorState === 'Offline');
+                    // }
                     if (select && document.activeElement !== select
                         && [...select.options].some(option => option.value === machine.status)) {
                         select.value = machine.status;
@@ -92,6 +105,7 @@
             document.querySelector('#servicePrice').value = service?.price || '';
             document.querySelector('#serviceUnit').value = service?.unit || 'per_kg';
             document.querySelector('#serviceActive').checked = service ? service.active === '1' : true;
+            document.querySelector('#serviceEstimated').value = service?.estimated || '';
             document.querySelector('#serviceDialogTitle').textContent = service ? 'Edit Service' : 'Add New Service';
             serviceDialog.showModal();
         };
@@ -101,5 +115,24 @@
         document.querySelector('#closeServiceDialog').addEventListener('click', close);
         document.querySelector('#cancelServiceEdit').addEventListener('click', close);
         serviceDialog.addEventListener('click', event => { if (event.target === serviceDialog) close(); });
+    }
+    if (addonDialog) {
+        const close = () => addonDialog.close();
+        const addonForm = addonDialog.querySelector('form');
+        const openAddon = addon => {
+            addonForm.reset();
+            document.querySelector('#addonId').value = addon?.id || '';
+            document.querySelector('#addonName').value = addon?.name || '';
+            document.querySelector('#addonPrice').value = addon?.price || '';
+            document.querySelector('#addonActive').checked = addon ? addon.active === '1' : true;
+            document.querySelector('#addonDialogTitle').textContent = addon ? 'Edit Add-on' : 'Add Add-on';
+            document.querySelector('#saveAddonButton').textContent = addon ? 'Save changes' : 'Save add-on';
+            addonDialog.showModal();
+        };
+        document.querySelector('#addAddonButton').addEventListener('click', () => openAddon(null));
+        document.querySelectorAll('.edit-addon').forEach(button => button.addEventListener('click', () => openAddon(button.dataset)));
+        document.querySelector('#closeAddonDialog').addEventListener('click', close);
+        document.querySelector('#cancelAddonDialog').addEventListener('click', close);
+        addonDialog.addEventListener('click', event => { if (event.target === addonDialog) close(); });
     }
 })();

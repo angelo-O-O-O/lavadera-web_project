@@ -1,5 +1,4 @@
 const machineGrid = document.querySelector('#customer-machine-grid');
-const machineUpdate = document.querySelector('#customer-machine-update');
 const machineMessage = document.querySelector('#customer-machine-message');
 const bookingForm = document.querySelector('#booking-form');
 const bookingModalElement = document.querySelector('#serviceBookingModal');
@@ -8,7 +7,7 @@ const servicesContainer = document.querySelector('#booking-services');
 const addonsContainer = document.querySelector('#booking-addons');
 const queuePreview = document.querySelector('#booking-queue-preview');
 const deliveryAddressField = document.querySelector('#delivery-address-field');
-const deliveryAddress = document.querySelector('#delivery-address');
+const deliveryParts = ['#delivery-barangay','#delivery-street','#delivery-house','#delivery-landmark'].map(selector=>document.querySelector(selector));
 const bookingReview = document.querySelector('#booking-review');
 const successMessage = document.querySelector('#booking-success-message');
 const nextButton = document.querySelector('#booking-next');
@@ -24,7 +23,7 @@ let currentStep = 1;
 let services = [];
 let addons = [];
 let selectedServiceId = '';
-let hasMachineUpdate = false;
+const isMachinesPage = Boolean(document.querySelector('#machine-status'));
 
 function escapeHtml(value) { const node = document.createElement('span'); node.textContent = String(value ?? ''); return node.innerHTML; }
 function machineState(value) {
@@ -43,16 +42,16 @@ function renderMachines(machines) {
     machineGrid.replaceChildren(fragment);
 }
 async function refreshMachines(){
-    try{const response=await fetch(api.machines,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error();const machines=await response.json();if(!Array.isArray(machines))throw new Error();renderMachines(machines);hasMachineUpdate=true;machineUpdate.innerHTML=`<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · every 5 sec`;machineMessage.textContent='Availability is set by the shop team.';}
-    catch{if(!hasMachineUpdate)machineMessage.textContent='Unable to refresh machine availability.';else machineMessage.textContent='Could not refresh. Showing the last saved machine status.';}
-    finally{window.setTimeout(refreshMachines,5000);}
+    try{const response=await fetch(api.machines,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error();const machines=await response.json();if(!Array.isArray(machines))throw new Error();renderMachines(machines);if(machineMessage)machineMessage.textContent='Availability is set by the shop team.';}
+    catch{}
+    finally{if(isMachinesPage)window.setTimeout(refreshMachines,5000);}
 }
 
 function money(value){return `₱${Number(value||0).toFixed(2)}`;}
 function renderServices(){
     servicesContainer.replaceChildren();
     if(!services.length){servicesContainer.innerHTML='<p class="text-body-secondary">No services are available right now.</p>';return;}
-    services.forEach(service=>{const button=document.createElement('button');button.type='button';button.className='booking-service-card';button.dataset.serviceId=service.service_id;button.setAttribute('aria-pressed','false');const unit={per_kg:'per kg',per_5kg:'per 5 kg',per_7kg:'per 7 kg'}[service.pricing_unit]||service.pricing_unit;button.innerHTML=`<span class="booking-service-check"><i class="bi bi-check2" aria-hidden="true"></i></span><strong>${escapeHtml(service.service_name)}</strong><span class="booking-service-category">${escapeHtml(service.laundry_category||'Laundry service')}</span><span class="booking-service-description">${escapeHtml(service.description||'')}</span><span class="booking-service-price">${money(service.price)} <small>${escapeHtml(unit)}</small></span>`;button.addEventListener('click',()=>{selectedServiceId=String(service.service_id);servicesContainer.querySelectorAll('.booking-service-card').forEach(card=>{const selected=card.dataset.serviceId===selectedServiceId;card.classList.toggle('is-selected',selected);card.setAttribute('aria-pressed',String(selected));});});servicesContainer.append(button);});
+    services.forEach(service=>{const button=document.createElement('button');button.type='button';button.className='booking-service-card';button.dataset.serviceId=service.service_id;button.setAttribute('aria-pressed','false');const unit={per_kg:'per kg',per_5kg:'per 5 kg',per_7kg:'per 7 kg'}[service.pricing_unit]||service.pricing_unit;button.innerHTML=`<span class="booking-service-check" aria-hidden="true"></span><strong>${escapeHtml(service.service_name)}</strong><span class="booking-service-description">${escapeHtml(service.description||'')}</span><span class="booking-service-price">${money(service.price)} <small>${escapeHtml(unit)}</small></span>`;button.addEventListener('click',()=>{selectedServiceId=String(service.service_id);servicesContainer.querySelectorAll('.booking-service-card').forEach(card=>{const selected=card.dataset.serviceId===selectedServiceId;card.classList.toggle('is-selected',selected);card.setAttribute('aria-pressed',String(selected));});});servicesContainer.append(button);});
 }
 function renderAddons(){
     addonsContainer.replaceChildren();
@@ -69,7 +68,8 @@ async function loadQueuePreview(){
         queuePreview.innerHTML=data.queue_position?`<strong>You’ll join queue position ${Number(data.queue_position)}.</strong><p>There ${Number(data.queue_ahead)===1?'is 1 booking':'are '+Number(data.queue_ahead)+' bookings'} ahead of yours before your laundry starts. Your place is recalculated when a booking is assigned.</p>`:`<strong>Machines are currently available for this service.</strong><p>${escapeHtml(data.requirements_label)} will be reserved when you place the booking. Your booking will remain pending until staff weighs your laundry.</p>`;
     }catch{queuePreview.innerHTML='<strong>We’ll check the queue when you place your booking.</strong><p>Your booking will remain pending until staff weighs your laundry and confirms the price.</p>';}
 }
-function updateReview(){const service=selectedService();const chosen=selectedAddons();const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';bookingReview.innerHTML=`<p><strong>Service:</strong> ${escapeHtml(service?.service_name||'')}</p>${chosen.length?`<p><strong>Add-ons:</strong> ${chosen.map(item=>escapeHtml(item.addon_name)).join(', ')}</p>`:''}<p><strong>Fulfillment:</strong> ${method==='Delivery'?'Delivery':'Pickup'}</p>${method==='Delivery'?`<p><strong>Address:</strong> ${escapeHtml(deliveryAddress.value.trim())}</p>`:''}<p class="booking-review-note">Laundry weight and final amount will be confirmed onsite.</p>`;}
+function addressValue(){return deliveryParts.map(input=>input.value.trim()).filter(Boolean).join(', ');}
+function updateReview(){const service=selectedService();const chosen=selectedAddons();const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';bookingReview.innerHTML=`<p><strong>Service:</strong> ${escapeHtml(service?.service_name||'')}</p>${chosen.length?`<p><strong>Add-ons:</strong> ${chosen.map(item=>escapeHtml(item.addon_name)).join(', ')}</p>`:''}<p><strong>Fulfillment:</strong> ${method==='Delivery'?'Delivery':'Pickup'}</p>${method==='Delivery'?`<p><strong>Address:</strong> ${escapeHtml(addressValue())}</p>`:''}<p class="booking-review-note">Laundry weight and final amount will be confirmed onsite.</p>`;}
 
 async function loadCatalog(){
     try{const [serviceResponse,addonResponse]=await Promise.all([fetch(api.services,{headers:{Accept:'application/json'}}),fetch(api.addons,{headers:{Accept:'application/json'}})]);if(!serviceResponse.ok||!addonResponse.ok)throw new Error();services=await serviceResponse.json();addons=await addonResponse.json();if(!Array.isArray(services)||!Array.isArray(addons))throw new Error();renderServices();renderAddons();}
@@ -81,17 +81,17 @@ nextButton.addEventListener('click',async()=>{
     if(currentStep===2){const service=selectedService();const req=requirements(service);const labels=[req.washer?'washer':null,req.dryer?'dryer':null].filter(Boolean);queuePreview.dataset.requirementsLabel=labels.join(' and ')||'machine';updateReview();setStep(3);return;}
 });
 backButton.addEventListener('click',()=>setStep(currentStep-1));
-bookingForm.querySelectorAll('[name="delivery_method"]').forEach(input=>input.addEventListener('change',()=>{const delivery=input.value==='Delivery'&&input.checked;deliveryAddressField.hidden=!delivery;deliveryAddress.required=delivery;updateReview();}));
-deliveryAddress.addEventListener('input',updateReview);
+bookingForm.querySelectorAll('[name="delivery_method"]').forEach(input=>input.addEventListener('change',()=>{const delivery=input.value==='Delivery'&&input.checked;deliveryAddressField.hidden=!delivery;deliveryParts.forEach((field,index)=>field.required=delivery&&index<3);updateReview();}));
+deliveryParts.forEach(input=>input.addEventListener('input',updateReview));
 addonsContainer.addEventListener('change',updateReview);
 bookingForm.addEventListener('submit',async event=>{
-    event.preventDefault();if(currentStep!==3)return;const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';if(method==='Delivery'&&!deliveryAddress.value.trim()){bookingResult.textContent='Enter the delivery address to continue.';bookingResult.classList.add('is-error');deliveryAddress.focus();return;}
+    event.preventDefault();if(currentStep!==3)return;const method=bookingForm.querySelector('[name="delivery_method"]:checked')?.value||'Pickup';if(method==='Delivery'&&deliveryParts.slice(0,3).some(input=>!input.value.trim())){bookingResult.textContent='Enter the barangay, street, and house number.';bookingResult.classList.add('is-error');deliveryParts.find(input=>!input.value.trim())?.focus();return;}
     submitButton.disabled=true;bookingResult.textContent='Placing your pending booking…';
-    try{const data=new FormData();data.set('csrf_token',bookingForm.dataset.csrf);data.set('service_id',selectedServiceId);data.set('delivery_method',method);data.set('delivery_address',method==='Delivery'?deliveryAddress.value.trim():'');[...addonsContainer.querySelectorAll('input:checked')].forEach(input=>data.append('addon_ids[]',input.value));const response=await fetch(api.book,{method:'POST',body:data,credentials:'same-origin',headers:{Accept:'application/json'}});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Your booking could not be placed.');successMessage.textContent=`Tracking number ${result.tracking_no}. ${result.message}`;setStep(4);}
+    try{const data=new FormData();data.set('csrf_token',bookingForm.dataset.csrf);data.set('service_id',selectedServiceId);data.set('delivery_method',method);data.set('delivery_address',method==='Delivery'?addressValue():'');[...addonsContainer.querySelectorAll('input:checked')].forEach(input=>data.append('addon_ids[]',input.value));const response=await fetch(api.book,{method:'POST',body:data,credentials:'same-origin',headers:{Accept:'application/json'}});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Your booking could not be placed.');successMessage.textContent=`Tracking number ${result.tracking_no}. ${result.message}`;setStep(4);}
     catch(error){bookingResult.textContent=error.message||'Your booking could not be placed. Please try again.';bookingResult.classList.add('is-error');}
     finally{submitButton.disabled=false;}
 });
 bookingModalElement.addEventListener('hidden.bs.modal',()=>{bookingForm.reset();selectedServiceId='';servicesContainer.querySelectorAll('.booking-service-card').forEach(card=>{card.classList.remove('is-selected');card.setAttribute('aria-pressed','false');});deliveryAddressField.hidden=true;deliveryAddress.required=false;setStep(1);});
 
 loadCatalog();
-refreshMachines();
+if(isMachinesPage)refreshMachines();

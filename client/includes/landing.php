@@ -1,6 +1,6 @@
 <?php
 $landingMachines=[];
-try{$landingMachines=client_db()->query('SELECT machine_id,machine_name,machine_type,status,picture FROM washing_machines ORDER BY machine_id')->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Landing machine availability failed: '.$e->getMessage());}
+try{$landingMachines=$landingDb()->query('SELECT machine_id,machine_name,machine_type,status,picture FROM washing_machines ORDER BY machine_id')->fetch_all(MYSQLI_ASSOC);}catch(Throwable $e){error_log('Landing machine availability failed: '.$e->getMessage());}
 $landingAvailableCount=0;
 foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(['_','-'],' ',trim((string)($landingMachine['status']??'')))),['available','idle','ready'],true))$landingAvailableCount++;}
 ?>
@@ -12,27 +12,27 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
     <meta name="theme-color" content="#f4f8fb">
     <meta name="description" content="Lavadera Laundry Shop: laundry services, clear prices, and a preview of machine availability.">
     <title>Lavadera Laundry Shop | Laundry, made easier</title>
-    <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/global.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/index.css') ?>">
+    <link rel="stylesheet" href="<?= $landingAsset('assets/css/bootstrap.css') ?>">
+    <link rel="stylesheet" href="<?= $landingAsset('assets/css/global.css') ?>">
+    <link rel="stylesheet" href="<?= $landingAsset('assets/css/index.css') ?>">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-    <script defer src="<?= base_url('assets/js/bootstrap.bundle.js') ?>"></script>
-    <script defer src="<?= base_url('assets/js/index.js') ?>"></script>
+    <script defer src="<?= $landingAsset('assets/js/bootstrap.bundle.js') ?>"></script>
+    <script defer src="<?= $landingAsset('assets/js/index.js') ?>"></script>
 </head>
 <body class="home-page landing-page">
     <header class="home-header landing-header">
         <nav class="navbar home-navbar container landing-navbar" aria-label="Main navigation">
-            <a class="home-brand landing-brand" href="<?= site_url('/') ?>"><img src="<?= base_url('img/logo.jpg') ?>" class="landing-navbar-logo" alt="Lavadera Laundry Shop"><span>Lavadera<span class="home-brand-period">.</span></span></a>
+            <a class="home-brand landing-brand" href="<?= $landingSiteUrl('/') ?>"><img src="<?= $landingAsset('img/logo.jpg') ?>" class="landing-navbar-logo" alt="Lavadera Laundry Shop"><span>Lavadera<span class="home-brand-period">.</span></span></a>
             <div class="landing-nav-center"><a href="#machines">Machines</a><a href="#services">Services</a><a href="#about">About</a></div>
             <div class="home-nav-actions landing-nav-actions">
-                <?php if ($isCustomer): ?><a class="home-nav-signin" href="<?= site_url('account') ?>">My account</a><?php elseif ($adminPortal): ?><a class="home-nav-signin" href="<?= base_url('../admin/login.php') ?>">Admin sign in</a><?php else: ?><a class="home-nav-signin" href="<?= site_url('login') ?>">Login</a><a class="home-nav-cta" href="<?= site_url('signup') ?>">Create account <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><?php endif ?>
+                <?php if ($landingIsSignedIn): ?><a class="home-nav-signin" href="<?= $landingSiteUrl('account') ?>"><?= $isAdmin ? 'Admin dashboard' : 'My account' ?></a><?php else: ?><a class="home-nav-signin" href="<?= $landingSiteUrl('login') ?>">Login</a><a class="home-nav-cta" href="<?= $landingSiteUrl('signup') ?>">Create account <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><?php endif ?>
             </div>
         </nav>
     </header>
 
     <main>
                 <section class="landing-hero" aria-labelledby="hero-title">
-            <img class="landing-cover" src="<?= base_url('img/cover-photo.jpg') ?>" alt="Lavadera Laundry Shop" fetchpriority="high">
+            <img class="landing-cover" src="<?= $landingAsset('img/cover-photo.jpg') ?>" alt="Lavadera Laundry Shop" fetchpriority="high">
             <div class="landing-hero-wash" aria-hidden="true"></div>
             <div class="container landing-hero-grid">
                 <div class="landing-hero-copy">
@@ -42,7 +42,7 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
                     <div class="landing-hero-actions"><a class="home-btn-primary" href="#services">Explore services <i class="bi bi-arrow-right" aria-hidden="true"></i></a><span class="landing-action-note">Thoughtful care for every load.</span></div>
                     <div class="landing-hero-index"><span>01</span><span class="landing-index-rule"></span><span>WASH · DRY · FOLD</span></div>
                 </div>
-                <div class="landing-machine-wrap"><img class="landing-machine" src="<?= base_url('img/machine.png') ?>" alt="Commercial washing machines at Lavadera Laundry Shop"><div class="landing-machine-label"><span class="landing-caption-mark"><i class="bi bi-droplet-half" aria-hidden="true"></i></span><span><strong>Care you can count on</strong><small>See our services and pricing below.</small></span></div></div>
+                <div class="landing-machine-wrap"><img class="landing-machine" src="<?= $landingAsset('img/machine.png') ?>" alt="Commercial washing machines at Lavadera Laundry Shop"><div class="landing-machine-label"><span class="landing-caption-mark"><i class="bi bi-droplet-half" aria-hidden="true"></i></span><span><strong>Care you can count on</strong><small>See our services and pricing below.</small></span></div></div>
             </div>
             <div class="landing-ticker" aria-label="Lavadera laundry services"><div class="container"><span>WASH &amp; FOLD</span><i class="bi bi-droplet-fill" aria-hidden="true"></i><span>BEDDING CARE</span><i class="bi bi-droplet-fill" aria-hidden="true"></i><span>OPTIONAL EXTRAS</span><i class="bi bi-droplet-fill" aria-hidden="true"></i><span>MACHINE STATUS</span></div></div>
         </section>
@@ -60,7 +60,7 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
                 <span id="availability-updated"><?= count($landingMachines) ? 'Showing latest saved status' : 'Waiting for the first update' ?></span>
             </div>
         </div>
-        <div id="machine-availability-grid" class="availability-grid" data-url="<?= site_url('api/machines') ?>" data-image-base="<?= base_url() ?>" data-has-snapshot="<?= $landingMachines ? 'true' : 'false' ?>" aria-live="off">
+        <div id="machine-availability-grid" class="availability-grid" data-url="<?= $landingSiteUrl('api/machines') ?>" data-image-base="<?= $landingAsset() ?>" data-has-snapshot="<?= $landingMachines ? 'true' : 'false' ?>" aria-live="off">
             <?php if(!$landingMachines): ?>
                 <p class="availability-empty">Loading machine status…</p>
             <?php else: foreach($landingMachines as $machine):
@@ -69,8 +69,8 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
                 $machineId=(string)($machine['machine_id']??'');
             ?>
                 <article class="availability-card">
-                    <div class="availability-picture-wrap"><img class="availability-picture" src="<?= client_e(base_url('img/machine.png')) ?>" alt="" loading="lazy"><span class="availability-status <?= client_e($statusClass) ?>"><i aria-hidden="true"></i><?= client_e($statusLabel) ?></span></div>
-                    <div class="availability-card-copy"><p class="availability-unit">MACHINE <?= client_e(str_pad($machineId,2,'0',STR_PAD_LEFT)) ?></p><h3><?= client_e($machine['machine_name']?:'Machine '.$machineId) ?></h3><p class="availability-type"><?= client_e($machine['machine_type']?:'Laundry machine') ?></p></div>
+                    <div class="availability-picture-wrap"><img class="availability-picture" src="<?= $landingEscape($landingAsset('img/machine.png')) ?>" alt="" loading="lazy"><span class="availability-status <?= $landingEscape($statusClass) ?>"><i aria-hidden="true"></i><?= $landingEscape($statusLabel) ?></span></div>
+                    <div class="availability-card-copy"><p class="availability-unit">MACHINE <?= $landingEscape(str_pad($machineId,2,'0',STR_PAD_LEFT)) ?></p><h3><?= $landingEscape($machine['machine_name']?:'Machine '.$machineId) ?></h3><p class="availability-type"><?= $landingEscape($machine['machine_type']?:'Laundry machine') ?></p></div>
                 </article>
             <?php endforeach; endif ?>
         </div>
@@ -83,17 +83,17 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
                     <div><p class="landing-kicker"><span></span> THE SERVICE MENU</p><h2 id="services-title">Laundry care,<br><em>your way.</em></h2></div>
                     <p>Start with the kind of laundry you have. Compare the service details and pricing, then choose any extras you need.</p>
                 </div>
-                <div id="services-list" class="row g-3 landing-service-grid" data-url="<?= site_url('api/services') ?>" aria-live="polite"><p class="home-catalog-status">Loading services…</p></div>
+                <div id="services-list" class="row g-3 landing-service-grid" data-url="<?= $landingSiteUrl('api/services') ?>" aria-live="polite"><p class="home-catalog-status">Loading services…</p></div>
                 <div class="landing-extras">
                     <div class="landing-extras-title"><span class="landing-extras-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span><span><small>THE FINISHING TOUCH</small><strong>Optional extras</strong></span></div>
-                    <div id="service-addons-list" class="home-addons-list" data-url="<?= site_url('api/addons') ?>" aria-live="polite"><p class="home-catalog-status">Loading extras…</p></div>
+                    <div id="service-addons-list" class="home-addons-list" data-url="<?= $landingSiteUrl('api/addons') ?>" aria-live="polite"><p class="home-catalog-status">Loading extras…</p></div>
                 </div>
             </div>
         </section>
 
         <section class="landing-process" id="about" aria-labelledby="process-title">
             <div class="container landing-process-layout">
-                <div class="landing-process-intro"><p class="landing-kicker"><span></span> SIMPLE FROM THE START</p><h2 id="process-title">Laundry care,<br><em>made simple.</em></h2><p>Explore the services and check live machine availability. Create an account to get started with Lavadera.</p><a class="landing-underlined-link" href="<?= site_url($isCustomer ? 'account' : 'signup') ?>"><?= $isCustomer ? 'Open your account' : 'Set up your account' ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+                <div class="landing-process-intro"><p class="landing-kicker"><span></span> SIMPLE FROM THE START</p><h2 id="process-title">Laundry care,<br><em>made simple.</em></h2><p>Explore the services and check live machine availability. Create an account to get started with Lavadera.</p><a class="landing-underlined-link" href="<?= $landingSiteUrl($landingIsSignedIn ? 'account' : 'signup') ?>"><?= $landingIsSignedIn ? ($isAdmin ? 'Open admin dashboard' : 'Open your account') : 'Set up your account' ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
                 <div class="landing-process-list">
                     <article><span>01</span><div><h3>Explore the services</h3><p>Review the laundry options and pricing above.</p></div><b aria-hidden="true"><i class="bi bi-arrow-right"></i></b></article>
                     <article><span>02</span><div><h3>Check machine status</h3><p>See machine availability from the latest database update.</p></div><b aria-hidden="true"><i class="bi bi-arrow-right"></i></b></article>
@@ -103,11 +103,11 @@ foreach($landingMachines as $landingMachine){if(in_array(strtolower(str_replace(
         </section>
 
         <section class="landing-booking">
-            <div class="container landing-booking-inner"><div><p class="landing-kicker"><span></span> LAVADERA LAUNDRY SHOP</p><h2>Laundry information,<br><em>at a glance.</em></h2></div><div><p>Explore the services and check the machine status board, refreshed from the shop database every five seconds.</p><a class="landing-booking-link" href="<?= site_url($isCustomer ? 'account' : 'signup') ?>"><?= $isCustomer ? 'Open your account' : 'Create an account' ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div><span class="landing-booking-seal" aria-hidden="true"><i class="bi bi-droplet-half"></i></span></div>
+            <div class="container landing-booking-inner"><div><p class="landing-kicker"><span></span> LAVADERA LAUNDRY SHOP</p><h2>Laundry information,<br><em>at a glance.</em></h2></div><div><p>Explore the services and check the machine status board, refreshed from the shop database every five seconds.</p><a class="landing-booking-link" href="<?= $landingSiteUrl($landingIsSignedIn ? 'account' : 'signup') ?>"><?= $landingIsSignedIn ? ($isAdmin ? 'Open admin dashboard' : 'Open your account') : 'Create an account' ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div><span class="landing-booking-seal" aria-hidden="true"><i class="bi bi-droplet-half"></i></span></div>
         </section>
     </main>
 
-    <footer class="landing-footer"><div class="container landing-footer-inner"><a class="home-brand landing-brand" href="<?= site_url('/') ?>"><img src="<?= base_url('img/logo.jpg') ?>" class="landing-navbar-logo" alt="Lavadera Laundry Shop"><span>Lavadera<span class="home-brand-period">.</span></span></a><span>Thoughtful laundry care for everyday life.</span><nav aria-label="Footer navigation"><a href="#services">Services</a><a href="#about">How it works</a><a href="<?= site_url($isCustomer ? 'account' : 'login') ?>"><?= $isCustomer ? 'My account' : 'Sign in' ?></a><a href="<?= base_url('../admin/login.php') ?>">Admin sign in</a></nav><small>© <?= date('Y') ?> Lavadera Laundry Shop</small></div></footer>
+    <footer class="landing-footer"><div class="container landing-footer-inner"><a class="home-brand landing-brand" href="<?= $landingSiteUrl('/') ?>"><img src="<?= $landingAsset('img/logo.jpg') ?>" class="landing-navbar-logo" alt="Lavadera Laundry Shop"><span>Lavadera<span class="home-brand-period">.</span></span></a><span>Thoughtful laundry care for everyday life.</span><nav aria-label="Footer navigation"><a href="#services">Services</a><a href="#about">How it works</a><a href="<?= $landingSiteUrl($landingIsSignedIn ? 'account' : 'login') ?>"><?= $landingIsSignedIn ? ($isAdmin ? 'Admin dashboard' : 'My account') : 'Sign in' ?></a></nav><small>© <?= date('Y') ?> Lavadera Laundry Shop</small></div></footer>
 </body>
 </html>
 

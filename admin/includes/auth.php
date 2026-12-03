@@ -19,7 +19,7 @@ function admin_url(string $path = ''): string {
     if ($path === '') return $base . '/index.php';
     if ($path === 'login') return $base . '/login.php';
     if ($path === 'logout') return $base . '/includes/logout.php';
-    $actions = ['orders/status'=>'order-workflow','orders/workflow'=>'order-workflow','services/save'=>'service-save','services/status'=>'service-status','services/delete'=>'service-delete','machine-update'=>'machine-update','machines/estimate'=>'machine-estimate','machines/cycle/acknowledge'=>'machine-ack','machines/save'=>'machine-save','customers/save'=>'customer-save','customers/status'=>'customer-status','addons/save'=>'addon-save','settings/profile/save'=>'profile-save','settings/shop/save'=>'shop-save'];
+    $actions = ['orders/status'=>'order-workflow','orders/workflow'=>'order-workflow','services/save'=>'service-save','services/status'=>'service-status','services/delete'=>'service-delete','machine-update'=>'machine-update','machines/estimate'=>'machine-estimate','machines/cycle/acknowledge'=>'machine-ack','machines/save'=>'machine-save','customers/save'=>'customer-save','customers/status'=>'customer-status','addons/save'=>'addon-save','addons/delete'=>'addon-delete','settings/profile/save'=>'profile-save','settings/shop/save'=>'shop-save'];
     if (isset($actions[$path])) return $base . '/actions.php?action=' . $actions[$path];
     return $base . '/app.php?page=' . rawurlencode($path);
 }

@@ -1,3 +1,3 @@
 <?php
-header('Location: ../client/index.php?portal=admin');
+header('Location: login.php');
 exit;

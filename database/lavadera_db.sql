@@ -111,6 +111,7 @@ CREATE TABLE `services` (
   `pricing_unit` enum('per_7kg','per_5kg','per_kg') NOT NULL,
   `description` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `estimated_time_minutes` smallint(5) unsigned DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -225,8 +226,8 @@ CREATE TABLE `washing_machines` (
 INSERT INTO `washing_machines` (`machine_id`, `machine_name`, `machine_type`, `status`, `picture`, `created_at`, `sensor_last_seen_at`, `sensor_vibration_active`, `cycle_started_at`, `cycle_finished_at`, `estimated_cycle_minutes`) VALUES
 (1, 'Machine 01', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', '2026-12-02 17:07:02', 0, NULL, NULL, NULL),
 (2, 'Machine 02', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL),
-(3, 'Machine 03', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL),
-(4, 'Machine 04', 'Washer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL);
+(3, 'Machine 03', 'Dryer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL),
+(4, 'Machine 04', 'Dryer', 'Available', 'img/machine.png', '2026-11-27 12:01:07', NULL, 0, NULL, NULL, NULL);
 
 --
 -- Indexes for dumped tables

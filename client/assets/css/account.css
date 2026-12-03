@@ -208,6 +208,35 @@ body.account-page {
     .customer-order-total { justify-items: start; padding-top: .8rem; border-top: 1px solid #edf1f4; width: 100%; }
     .customer-order-heading { align-items: flex-start; flex-direction: column; gap: .55rem; }
 }
+@media (max-width: 767.98px) {
+    .customer-topbar { padding: .5rem 0; }
+    .customer-navbar { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .35rem; width: calc(100% - 1rem); min-height: 0; padding: .45rem .65rem .3rem; border-radius: 1rem; }
+    .customer-nav-actions { display: contents; }
+    .customer-brand { order: 1; margin-right: auto; font-size: 1rem; }
+    .customer-brand-logo { width: 2.25rem; height: 2.25rem; }
+    .customer-notification-link { order: 2; min-width: 2rem; min-height: 2rem; }
+    .customer-user { order: 3; max-width: 2.2rem; overflow: hidden; }
+    .customer-user > span { display: none; }
+    .customer-signout { order: 4; min-height: 2rem; padding: .45rem .65rem; font-size: .68rem; }
+    .customer-nav-links { order: 5; display: flex; flex: 0 0 100%; justify-content: center; gap: clamp(2rem,12vw,4rem); width: 100%; margin: .1rem 0 0; padding: .25rem 0 0; border-top: 1px solid #edf1f4; }
+    .customer-nav-links a { padding: .4rem .35rem; font-size: .72rem; }
+    body.customer-app { padding-top: 7.4rem; }
+}
+@media (max-width: 575.98px) {
+    body.customer-app { padding-top: 6.7rem; }
+    .customer-order-details { align-items: flex-start; gap: .55rem .75rem; font-size: .72rem; }
+    .customer-order-details span { min-width: 0; max-width: 100%; align-items: flex-start; overflow-wrap: anywhere; }
+    .customer-order-details span .bi { flex: 0 0 auto; margin-top: .08rem; }
+    .customer-order-heading h2 { max-width: 100%; overflow-wrap: anywhere; }
+    .customer-order-progress { width: 100%; }
+}
+@media (max-width: 360px) {
+    .customer-signout { width: 2rem; justify-content: center; overflow: hidden; padding-inline: .45rem; font-size: 0; }
+    .customer-signout .bi { flex: 0 0 auto; font-size: .85rem; }
+    .customer-nav-links { gap: 1.1rem; }
+    .customer-order-card { padding: .95rem; }
+    .customer-order-progress li { min-width: 4.35rem; }
+}
 .customer-machine-refresh-icon { display: grid; width: 2.3rem; height: 2.3rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #287ca2; background: #e9f4f7; font-size: 1rem; }
 /* Match the landing page's floating white navbar and shared content surfaces. */
 .customer-topbar { top: 0; padding: .9rem 0; background: transparent; backdrop-filter: none; }
@@ -255,9 +284,15 @@ body.customer-app { padding-top: 6.5rem; }
 .booking-service-card > strong { padding-right: 1.4rem; font-size: .9rem; }
 .booking-service-check { position: absolute; top: .75rem; right: .75rem; display: grid; width: 1.35rem; height: 1.35rem; place-items: center; border: 1px solid #d3e0e8; border-radius: 50%; color: transparent; background: #fff; }
 .booking-service-card.is-selected .booking-service-check { border-color: #2586bf; color: #fff; background: #2586bf; }
+.booking-service-card { min-height: 8rem; gap: .5rem; padding: 1.05rem; background: linear-gradient(145deg,#fff 15%,#f5faff 100%); }
+.booking-service-description { display: block; padding: .5rem 0; border: 0; border-radius: 0; color: #35566d; background: transparent; font-size: .74rem; font-weight: 700; line-height: 1.5; }
+.booking-service-category,.booking-service-check { display: none; }
 .booking-service-category,.booking-service-description { color: #728194; font-size: .7rem; }
 .booking-service-price { margin-top: .25rem; color: #203a53; font-size: .8rem; font-weight: 750; }
 .booking-service-price small { color: #82919f; font-size: .67rem; font-weight: 500; }
+.delivery-address-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.delivery-address-grid label { display: grid; gap: .3rem; color: #40576b; font-size: .7rem; font-weight: 700; }
+.delivery-address-grid .form-control { font-weight: 400; }
 .booking-addon-title { margin: 1.15rem 0 .6rem; color: #263f56; font-size: .82rem; font-weight: 750; }
 .booking-addon-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
 .booking-addon-card { display: flex; align-items: center; gap: .6rem; padding: .7rem; border: 1px solid #e2eaf0; border-radius: .65rem; cursor: pointer; }
@@ -283,6 +318,20 @@ body.customer-app { padding-top: 6.5rem; }
 .booking-success h3 { margin-top: .8rem; color: #203a53; font-family: var(--font-display); font-weight: 800; }
 .booking-success p { color: #728194; font-size: .82rem; }
 .customer-order-progress { display: flex; gap: .3rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.customer-order-main { flex: 1 1 auto; min-width: 0; }
+.customer-order-total { align-self: stretch; align-content: center; padding-left: 1.3rem; border-left: 1px solid #edf1f4; }
+.customer-order-total .order-cancel-button { margin-top: .65rem; font-size: .68rem; }
+@media(max-width:575.98px){.delivery-address-grid{grid-template-columns:1fr}.customer-order-total{align-self:auto;padding:.8rem 0 0;border-left:0;border-top:1px solid #edf1f4}}
+@media(max-width:420px){
+    .customer-navbar{align-items:center;padding:.5rem .6rem}
+    .customer-brand-logo{width:2.15rem;height:2.15rem}
+    .customer-nav-actions{gap:.25rem}
+    .customer-user{max-width:2.2rem;overflow:hidden}
+    .customer-user>span{display:none}
+    .customer-signout{gap:.25rem;padding:.55rem .6rem;font-size:0}
+    .customer-signout .bi{font-size:.85rem}
+    .customer-nav-links a{font-size:.68rem}
+}
 .customer-order-progress li { position: relative; display: grid; flex: 1 1 0; justify-items: center; gap: .4rem; color: #96a3ae; text-align: center; }
 .customer-order-progress li::before { position: absolute; z-index: 0; top: .72rem; right: 50%; width: 100%; height: 2px; background: #e2eaf0; content: ''; }
 .customer-order-progress li:first-child::before { display: none; }
@@ -357,4 +406,19 @@ body.customer-app { padding-top: 6.5rem; }
     .customer-machine-book-btn { min-height: 2.2rem; padding-inline: .65rem; font-size: .63rem; }
     .customer-booking-modal .modal-header { padding: 1.15rem 1.15rem .8rem; }
     .customer-booking-modal .modal-body { padding: 1rem 1.15rem 1.2rem; }
+}
+
+/* Keep order tracking content inside the card on narrow screens. */
+@media (max-width: 575.98px) {
+    .customer-order-card { align-items: stretch; gap: .85rem; min-width: 0; overflow: hidden; }
+    .customer-order-main { width: 100%; min-width: 0; }
+    .customer-order-heading { width: 100%; min-width: 0; }
+    .customer-order-details { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; min-width: 0; gap: .6rem; }
+    .customer-order-details span { display: flex; width: 100%; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .customer-queue-position { align-items: flex-start !important; }
+    .customer-order-progress { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; min-width: 0; gap: .55rem; margin-top: 1rem; }
+    .customer-order-progress li { display: grid; grid-template-columns: 1.55rem minmax(0,1fr); align-items: center; justify-items: start; min-width: 0; gap: .6rem; text-align: left; }
+    .customer-order-progress li::before { top: -.55rem; right: auto; left: .7rem; width: 2px; height: .65rem; }
+    .customer-order-progress li:first-child::before { display: none; }
+    .customer-order-progress li small { max-width: none; font-size: .68rem; }
 }

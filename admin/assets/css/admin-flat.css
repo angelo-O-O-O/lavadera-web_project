@@ -153,9 +153,56 @@
     color: var(--ink) !important;
 }
 
-.admin-page .admin-order-workflow-table { min-width: 1100px; }
+.admin-page .admin-order-workflow-table { min-width: 0; table-layout: fixed; }
+.admin-page .customer-table { min-width: 820px; }
 .admin-page .admin-order-workflow-table td { min-width: 125px; vertical-align: top; white-space: normal; }
-.admin-page .admin-order-workflow-table td:first-child { min-width: 150px; }
+.admin-page .admin-order-workflow-table td:first-child { min-width: 0; }
 .admin-page .admin-order-workflow-table small { max-width: 18rem; color: var(--muted); overflow-wrap: anywhere; }
 .admin-page .admin-order-weigh-form label { display: grid; gap: .35rem; color: var(--muted); font-size: .75rem; }
-.admin-page .admin-order-weigh-form .form-control { max-width: 8rem; }
+.admin-page .admin-order-weigh-form .form-control { max-width: 5rem; }
+.admin-page .workflow-input { width: 5rem; min-height: 36px; max-width: 100%; padding: .35rem .45rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-raised); box-shadow: var(--pressed); color: var(--ink); font-size: .82rem; }
+.workflow-price { color: var(--ink); font-weight: 800; white-space: nowrap; }
+.workflow-muted { color: var(--muted); font-size: .8rem; }
+.admin-page .admin-order-stage-form { display: grid; min-width: 0; gap: .55rem; }
+.admin-page .workflow-select { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background-color: var(--surface-raised); box-shadow: var(--pressed); color: var(--ink); font-size: .82rem; }
+.workflow-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: .5rem .8rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); box-shadow: var(--raised-small); color: #fff; font-size: .8rem; font-weight: 750; white-space: nowrap; }
+.workflow-button:hover { filter: brightness(1.08); }
+.workflow-confirm-button { min-width: 5rem; padding-inline: .75rem; }
+.workflow-stage-actions { display: grid; width: 100%; gap: .4rem; justify-items: start; }
+.workflow-stage-actions form { width: auto; max-width: 100%; margin: 0; }
+.workflow-stage-actions .workflow-button { width: auto; min-height: 32px; max-width: 100%; padding: .35rem .55rem; border-radius: 8px; font-size: .68rem; line-height: 1.1; }
+.admin-page .workflow-stage-actions button.workflow-advance-button { border-color: #25804a !important; background: #25804a !important; color: #fff !important; }
+.admin-page .workflow-stage-actions button.workflow-cancel-button { border-color: #c6474d !important; background: #c6474d !important; color: #fff !important; }
+.admin-page .workflow-stage-actions button.workflow-wait-button:disabled { border-color: var(--line); background: var(--surface); box-shadow: none; color: var(--muted); cursor: default; opacity: 1; }
+
+.admin-page .machine-cycle-controls button.machine-cycle-test-button {
+    appearance: none;
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem .9rem;
+    border: 1px solid #21834a;
+    border-radius: 9px;
+    background: #21834a;
+    box-shadow: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.admin-page .machine-cycle-controls button.machine-cycle-test-button.is-end { border-color: #c6474d; background: #c6474d; }
+.admin-page .machine-cycle-controls button.machine-cycle-test-button:hover { border-color: #176b3a; background: #176b3a; color: #fff; }
+.admin-page .machine-cycle-controls button.machine-cycle-test-button.is-end:hover { border-color: #a9363d; background: #a9363d; }
+.admin-page .machine-cycle-controls button.machine-cycle-test-button:focus-visible { outline: 3px solid color-mix(in srgb,var(--accent) 30%,transparent); outline-offset: 2px; }
+.workflow-button:focus-visible,.workflow-select:focus-visible,.workflow-input:focus-visible { outline: 3px solid color-mix(in srgb,var(--accent) 28%,transparent); outline-offset: 2px; }
+
+.admin-page .status-pill.is-pending { border-color: #efd9a4; background: #fff4d9; color: #8a5b06; }
+.admin-page .status-pill.is-confirmed { border-color: #b8dfc5; background: #e7f7ed; color: #237044; }
+.admin-page .status-pill.is-processing { border-color: #b9d8f0; background: #e8f4ff; color: #226391; }
+.admin-page .status-pill.is-ready { border-color: #c9c3f3; background: #f0edff; color: #5547a4; }
+.admin-page .status-pill.is-completed { border-color: #b8dfc5; background: #e7f7ed; color: #237044; }
+.admin-page .status-pill.is-cancelled { border-color: #efc2c5; background: #fff0f0; color: #a3343a; }
+.admin-page .status-pill.is-unknown { border-color: var(--line); background: var(--surface); color: var(--muted); }
