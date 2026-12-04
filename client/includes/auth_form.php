@@ -38,11 +38,11 @@
                         <?php if ($mode === 'signup'): ?>
                             <div class="mb-3">
                                 <label class="form-label" for="full_name">Full name</label>
-                                <input class="form-control" id="full_name" name="full_name" maxlength="150" autocomplete="name" required>
+                                <input class="form-control" id="full_name" name="full_name" maxlength="150" pattern="[A-Za-zÀ-ÖØ-öø-ÿÑñ\s]+" autocomplete="name" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" for="phone">Phone</label>
-                                <input class="form-control" id="phone" name="phone" maxlength="11" inputmode="numeric" autocomplete="tel">
+                                <input class="form-control" id="phone" name="phone" maxlength="11" inputmode="numeric" pattern="09[0-9]{9}" autocomplete="tel">
                             </div>
                         <?php endif ?>
 
@@ -65,7 +65,13 @@
                         <?php if ($mode === 'signup'): ?>
                             <div class="mb-3">
                                 <label class="form-label" for="confirm_password">Confirm password</label>
-                                <input class="form-control" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+                                <div class="password-field">
+                                    <input class="form-control" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+                                    <button class="password-toggle" type="button" data-password-toggle aria-controls="confirm_password" aria-label="Show password" aria-pressed="false">
+                                        <svg class="password-icon" data-eye-open viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                        <svg class="password-icon" data-eye-closed viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden><path d="m3 3 18 18"></path><path d="M10.6 10.7a2 2 0 0 0 2.7 2.7"></path><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"></path></svg>
+                                    </button>
+                                </div>
                             </div>
                             <div class="form-check mb-3">
                                 <input class="form-check-input" id="terms" type="checkbox" name="terms" required>
@@ -93,4 +99,3 @@
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
 </body>
 </html>
-
