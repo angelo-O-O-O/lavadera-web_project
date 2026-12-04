@@ -51,8 +51,6 @@ try {
         $db->begin_transaction();
 
         try {
-            // Assign any available washer or dryer before processing an admin stage update.
-            // IoT cycle signals are not required for manual testing or queue assignment.
             lavadera_assign_queued_orders($db);
 
             $s = $db->prepare('SELECT o.*, s.price AS service_price, s.pricing_unit FROM laundry_orders o JOIN services s ON s.service_id = o.service_id WHERE o.order_id = ? FOR UPDATE');
@@ -101,6 +99,50 @@ try {
 
                 $noticeTitle = 'Weight and price confirmed';
                 $noticeMessage = 'Staff weighed your laundry at ' . number_format($weight, 2) . ' kg. The confirmed amount is ₱' . number_format($total, 2) . '. Tracking has started.';
+            } elseif ($workflow === 'undo-stage') {
+                $targetPrev = trim((string) ($_POST['order_status'] ?? ''));
+                $current = (string) $order['order_status'];
+                $needsWasher = (int) $order['needs_washer'] === 1;
+                $needsDryer = (int) $order['needs_dryer'] === 1;
+                $needsFolding = (int) $order['needs_folding'] === 1;
+                $ready = $order['delivery_method'] === 'Delivery' ? 'Ready for Delivery' : 'Ready for Pickup';
+
+                $validPrev = match ($current) {
+                    'Washing' => ['Confirmed'],
+                    'Waiting for Dryer' => ['Washing'],
+                    'Drying' => $needsWasher ? ['Washing', 'Waiting for Dryer'] : ['Confirmed'],
+                    'Folding' => $needsDryer ? ['Drying'] : ($needsWasher ? ['Washing'] : ['Confirmed']),
+                    'Ready for Pickup', 'Ready for Delivery' => $needsFolding ? ['Folding'] : ($needsDryer ? ['Drying'] : ($needsWasher ? ['Washing'] : ['Confirmed'])),
+                    'Completed' => [$ready],
+                    default => [],
+                };
+
+                if ($targetPrev === '' || !in_array($targetPrev, $validPrev, true)) {
+                    throw new DomainException('Cannot undo to the requested stage.');
+                }
+
+                foreach (['washer_machine_id', 'dryer_machine_id'] as $col) {
+                    $machineId = (int) ($order[$col] ?? 0);
+                    if ($machineId > 0) {
+                        $s = $db->prepare("UPDATE washing_machines SET status = 'Available', cycle_started_at = NULL, cycle_finished_at = NULL WHERE machine_id = ?");
+                        $s->bind_param('i', $machineId);
+                        $s->execute();
+                    }
+                }
+
+                $washerId = null;
+                $dryerId = null;
+                $queueLane = null;
+                $queuePosition = null;
+
+                $s = $db->prepare('UPDATE laundry_orders SET order_status = ?, washer_machine_id = ?, dryer_machine_id = ?, queue_lane = ?, queue_position = ? WHERE order_id = ?');
+                $s->bind_param('siisii', $targetPrev, $washerId, $dryerId, $queueLane, $queuePosition, $id);
+                $s->execute();
+
+                lavadera_assign_queued_orders($db);
+
+                $noticeTitle = 'Order stage reverted';
+                $noticeMessage = 'Your order ' . $tracking . ' status has been reverted to ' . $targetPrev . '.';
             } else {
                 $next = (string) ($_POST['order_status'] ?? '');
                 $current = (string) $order['order_status'];
@@ -128,18 +170,7 @@ try {
                     throw new DomainException('Confirm the laundry weight and price before starting processing.');
                 }
 
-                $waitForDryer = $current === 'Washing' && $next === 'Drying' && empty($order['dryer_machine_id']);
-                $requiredAssignment = match ($next) {
-                    'Washing' => 'washer_machine_id',
-                    'Drying' => 'dryer_machine_id',
-                    default => null,
-                };
-
-                if ($next !== 'Cancelled' && !$waitForDryer && $requiredAssignment !== null && empty($order[$requiredAssignment])) {
-                    throw new DomainException('The required machine is not available yet. Set an available machine in Machine Management, then try again.');
-                }
-
-                $releaseWasher = $waitForDryer || in_array($next, ['Drying', 'Folding', 'Ready for Pickup', 'Ready for Delivery', 'Completed', 'Cancelled'], true);
+                $releaseWasher = in_array($next, ['Drying', 'Folding', 'Ready for Pickup', 'Ready for Delivery', 'Completed', 'Cancelled'], true);
                 $releaseDryer = in_array($next, ['Folding', 'Ready for Pickup', 'Ready for Delivery', 'Completed', 'Cancelled'], true);
                 $freed = false;
 
@@ -157,16 +188,6 @@ try {
 
                 $queueLane = null;
                 $queuePosition = null;
-
-                if ($waitForDryer) {
-                    $next = 'Waiting for Dryer';
-                    $queueLane = 'Dryer';
-                    $s = $db->prepare("SELECT COUNT(*) n FROM laundry_orders WHERE order_status IN ('Pending', 'Confirmed', 'Waiting for Dryer') AND queue_lane = ? AND queue_position IS NOT NULL");
-                    $s->bind_param('s', $queueLane);
-                    $s->execute();
-                    $queuePosition = (int) $s->get_result()->fetch_assoc()['n'] + 1;
-                }
-
                 $washerId = $releaseWasher ? null : ($order['washer_machine_id'] === null ? null : (int) $order['washer_machine_id']);
                 $dryerId = $releaseDryer ? null : ($order['dryer_machine_id'] === null ? null : (int) $order['dryer_machine_id']);
 
@@ -174,7 +195,7 @@ try {
                 $s->bind_param('siisii', $next, $washerId, $dryerId, $queueLane, $queuePosition, $id);
                 $s->execute();
 
-                $activeMachine = $next === 'Washing' ? (int) ($order['washer_machine_id'] ?? 0) : ($next === 'Drying' ? (int) ($order['dryer_machine_id'] ?? 0) : 0);
+                $activeMachine = $next === 'Washing' ? (int) ($washerId ?? 0) : ($next === 'Drying' ? (int) ($dryerId ?? 0) : 0);
 
                 if ($activeMachine > 0) {
                     $s = $db->prepare("UPDATE washing_machines SET status = 'In Use' WHERE machine_id = ? AND status = 'Available'");
@@ -182,25 +203,12 @@ try {
                     $s->execute();
                 }
 
-                if ($freed || $waitForDryer || $wasQueued) {
+                if ($freed || $wasQueued) {
                     lavadera_assign_queued_orders($db);
                 }
 
                 $noticeTitle = 'Order status updated';
-                $noticeMessage = $waitForDryer ? 'Washing is complete. Your laundry is waiting for a dryer assignment.' : 'Your order ' . $tracking . ' is now ' . $next . '.';
-
-                if ($waitForDryer) {
-                    $s = $db->prepare('SELECT order_status, queue_position FROM laundry_orders WHERE order_id = ?');
-                    $s->bind_param('i', $id);
-                    $s->execute();
-                    $latest = $s->get_result()->fetch_assoc();
-
-                    if ($latest && $latest['order_status'] === 'Drying') {
-                        $noticeMessage = 'A dryer is assigned and your laundry is now drying.';
-                    } elseif ($latest && $latest['queue_position']) {
-                        $noticeMessage = 'Washing is complete. There are ' . max(0, (int) $latest['queue_position'] - 1) . ' bookings ahead before a dryer is assigned.';
-                    }
-                }
+                $noticeMessage = 'Your order ' . $tracking . ' is now ' . $next . '.';
 
                 if (str_starts_with($next, 'Ready for')) {
                     $noticeMessage = $order['delivery_method'] === 'Delivery' ? 'Your laundry is ready to be delivered.' : 'Your laundry is ready for pickup.';
