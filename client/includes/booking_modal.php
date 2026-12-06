@@ -50,6 +50,7 @@
                                 </span>
                             </label>
                         </div>
+
                         <div id="delivery-address-field" class="delivery-address-fields" hidden>
                             <p class="form-label mt-3">Delivery address</p>
                             <div class="delivery-address-grid">
@@ -59,6 +60,63 @@
                                 <label>Landmark<input class="form-control" id="delivery-landmark" maxlength="160" placeholder="Optional"></label>
                             </div>
                         </div>
+
+                        <div class="booking-schedule-box mt-3">
+                            <p class="form-label mb-2" id="booking-schedule-label">Preferred pickup date &amp; time</p>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <label class="form-label small mb-1" for="booking-schedule-date">Date</label>
+                                    <input type="date" class="form-control" id="booking-schedule-date" name="schedule_date">
+                                </div>
+                                <div class="col-sm-6 position-relative">
+                                    <label class="form-label small mb-1" for="booking-schedule-slot">Preferred time</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="booking-schedule-slot" name="schedule_slot" value="8:00 AM" readonly>
+                                        <button type="button" class="btn btn-outline-secondary" id="booking-time-picker-toggle" aria-expanded="false" aria-controls="booking-time-popover">
+                                            <i class="bi bi-clock" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+
+                                    <div id="booking-time-popover" class="booking-time-popover" hidden>
+                                        <div class="booking-time-wheels">
+                                            <div class="booking-time-col">
+                                                <label class="form-label small mb-1" for="time-hour-select">Hour</label>
+                                                <select id="time-hour-select" class="form-select form-select-sm">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                    <option value="6">6</option>
+                                                    <option value="7">7</option>
+                                                    <option value="8" selected>8</option>
+                                                    <option value="9">9</option>
+                                                    <option value="10">10</option>
+                                                    <option value="11">11</option>
+                                                    <option value="12">12</option>
+                                                </select>
+                                            </div>
+                                            <div class="booking-time-col">
+                                                <label class="form-label small mb-1" for="time-minute-select">Minute</label>
+                                                <select id="time-minute-select" class="form-select form-select-sm"></select>
+                                            </div>
+                                            <div class="booking-time-col">
+                                                <label class="form-label small mb-1" for="time-period-select">AM/PM</label>
+                                                <select id="time-period-select" class="form-select form-select-sm">
+                                                    <option value="AM" selected>AM</option>
+                                                    <option value="PM">PM</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="booking-time-footer">
+                                            <button type="button" class="btn btn-sm btn-light border" id="booking-time-cancel">Cancel</button>
+                                            <button type="button" class="btn btn-sm btn-primary" id="booking-time-ok">OK</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div id="booking-review" class="booking-review"></div>
                     </section>
 
