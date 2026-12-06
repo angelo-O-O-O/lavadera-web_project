@@ -1,3 +1,5 @@
+Ikaw na pala pre mag add ng delete or edit na function para sa washing machines, tapos alisin mo na lang yung machine type kasi automatic na like magkasama na ang wash at dry sa isang machine
+
 # Lavadera 3.0 (vanilla PHP)
 
 This folder contains separate customer and admin portals that use PHP sessions, MySQLi, and the existing Lavadera database. No Composer install or CodeIgniter runtime is needed.
