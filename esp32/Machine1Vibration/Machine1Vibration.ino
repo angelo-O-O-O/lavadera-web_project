@@ -1,11 +1,9 @@
-#include <HTTPClient.h>
+﻿#include <HTTPClient.h>
 #include <WiFi.h>
+#include "secrets.h"
 
 const int vibrationPin = 27;
 const bool vibrationIsLow = true;
-
-const char* wifiSsid = "HUAWEI-2.4G-SSFG";
-const char* wifiPassword = "*ViC&gRaCe0718*";
 const char* telemetryUrl = "http://192.168.18.3/lavadera3.0/client/api.php?action=telemetry";
 const char* deviceApiKey = "37FA7D83EF258E3E0EBBA12771EEEA43D67C003F83507FA0297110BF13402EFB";
 
@@ -156,3 +154,4 @@ void loop()
 
   delay(2);
 }
+
